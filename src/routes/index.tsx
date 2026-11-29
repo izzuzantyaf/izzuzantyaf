@@ -398,56 +398,53 @@ function ProfessionalExperiences() {
       >
         Professional Experiences
       </h2>
-      <div className="flex flex-col gap-12">
+      <div className="relative">
+        <div
+          aria-hidden
+          className="absolute left-5 sm:left-6 top-2 bottom-2 w-px bg-gray-200 dark:bg-gray-800"
+        />
         {PROFESSIONAL_EXPERIENCES.map((exp) => (
-          <div key={exp.company} className="flex flex-col gap-8">
-            <div className="grid md:grid-cols-[10rem_1fr] gap-x-8 gap-y-1">
-              <p className="text-sm text-muted-foreground tabular-nums">
+          <div
+            key={exp.company}
+            className="relative pl-14 sm:pl-20 pb-16 last:pb-0"
+          >
+            <img
+              src={imageVariant(exp.logo, 96)}
+              srcSet={`${imageVariant(exp.logo, 96)} 96w, ${exp.logo} 512w`}
+              sizes="48px"
+              alt=""
+              width={48}
+              height={48}
+              loading="lazy"
+              decoding="async"
+              className="absolute left-0 top-1 size-10 sm:size-12 bg-background object-contain"
+            />
+            <div className="min-w-0">
+              <a
+                href={exp.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group text-xl font-semibold hover:text-primary hover:underline transition-colors"
+              >
+                {exp.company}
+                <ArrowUpRight
+                  size={16}
+                  className="inline-block align-baseline ml-1 text-muted-foreground/60 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200"
+                />
+              </a>
+              <p className="text-sm text-muted-foreground mt-0.5 tabular-nums">
                 {exp.duration}
               </p>
-              <div className="flex items-center gap-3">
-                <img
-                  src={imageVariant(exp.logo, 96)}
-                  srcSet={`${imageVariant(exp.logo, 96)} 96w, ${exp.logo} 512w`}
-                  sizes="48px"
-                  alt=""
-                  width={48}
-                  height={48}
-                  loading="lazy"
-                  decoding="async"
-                  className="size-12 shrink-0 object-contain"
-                />
-                <div>
-                  <a
-                    href={exp.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group text-xl font-semibold hover:text-primary hover:underline transition-colors"
-                  >
-                    {exp.company}
-                    <ArrowUpRight
-                      size={16}
-                      className="inline-block align-baseline ml-1 text-muted-foreground/60 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200"
-                    />
-                  </a>
-                  <p className="text-sm text-muted-foreground mt-0.5">
-                    {exp.type} · {exp.location}
-                  </p>
-                </div>
-              </div>
             </div>
 
-            <div className="flex flex-col gap-10">
+            <div className="flex flex-col gap-10 mt-6">
               {exp.roles.map((role) => (
-                <div
-                  key={role.title}
-                  className="grid md:grid-cols-[10rem_1fr] gap-x-8 gap-y-2"
-                >
-                  <p className="text-sm text-muted-foreground tabular-nums">
-                    {role.period}
-                  </p>
-                  <div className="min-w-0">
-                    <h3 className="text-lg font-semibold">{role.title}</h3>
+                <div key={role.title} className="min-w-0">
+                  <div className="max-w-[72ch]">
+                    <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground tabular-nums">
+                      {role.period}
+                    </p>
+                    <h3 className="text-lg font-semibold mt-1">{role.title}</h3>
                     <ul className="flex flex-wrap gap-1.5 mt-2 list-none p-0 m-0">
                       {role.stack.map((item) => (
                         <li
@@ -461,10 +458,10 @@ function ProfessionalExperiences() {
                     <p className="text-foreground leading-relaxed mt-4">
                       {renderTextWithLinks(role.summary)}
                     </p>
-                    {role.galleries?.length ? (
-                      <ScreenshotGallery galleries={role.galleries} />
-                    ) : null}
                   </div>
+                  {role.galleries?.length ? (
+                    <ScreenshotGallery galleries={role.galleries} />
+                  ) : null}
                 </div>
               ))}
             </div>

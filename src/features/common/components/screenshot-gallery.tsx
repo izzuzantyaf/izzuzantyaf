@@ -35,9 +35,9 @@ export function ScreenshotGallery({ galleries }: ScreenshotGalleryProps) {
     activeIndex === null ? null : screenshots[activeIndex]
   const nextScreenshot = screenshots[VISIBLE_SCREENSHOTS]
 
-  function toggleGallery(index: number) {
+  function selectGallery(index: number) {
     setActiveIndex(null)
-    setOpenIndex((current) => (current === index ? null : index))
+    setOpenIndex(index)
   }
 
   function showOffset(offset: number) {
@@ -81,7 +81,7 @@ export function ScreenshotGallery({ galleries }: ScreenshotGalleryProps) {
             <button
               key={gallery.title}
               type="button"
-              onClick={() => toggleGallery(index)}
+              onClick={() => selectGallery(index)}
               aria-expanded={isOpen}
               className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors cursor-pointer ${
                 isOpen

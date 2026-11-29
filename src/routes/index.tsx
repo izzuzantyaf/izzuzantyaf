@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { ArrowUpRight, Monitor, Moon, Share2, Sun } from 'lucide-react'
-import { type CSSProperties, useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useRef } from 'react'
 import { LiquidGlassFilter } from '../features/common/components/liquid-glass'
 import {
   ScreenshotGallery,
@@ -8,37 +8,6 @@ import {
 } from '../features/common/components/screenshot-gallery'
 import { useTheme } from '../features/common/theme'
 import { imageVariant } from '../features/common/toolkits'
-
-const HERO_SHOTS = [
-  {
-    src: '/images/experience/inaproc/inaproc-pencarian-pintar.webp',
-    alt: 'INAPROC Katalog Elektronik buyer home with the Pencarian Pintar AI search toggle',
-    label: 'INAPROC Katalog Elektronik',
-    caption:
-      'National procurement catalogue - buyers search certified products, with "Pencarian Pintar" AI search and region-ranked results.',
-  },
-  {
-    src: '/images/experience/website/synapsis-home-hero-iot.webp',
-    alt: 'Synapsis website home hero promoting integrated IoT and AI',
-    label: 'Synapsis Website',
-    caption:
-      'Marketing site on a feature-oriented architecture with Strapi-driven campaigns.',
-  },
-  {
-    src: '/images/experience/tos/tos-dashboard.webp',
-    alt: 'Tyre Operating System dashboard with tyre consumption and scrap performance charts',
-    label: 'Tyre Operating System',
-    caption:
-      'Tyre management for mining fleets - condition monitoring, data entry and reporting.',
-  },
-  {
-    src: '/images/experience/ear/ear-asset-movement-history.webp',
-    alt: 'Enterprise Asset Registry asset detail with asset movement history timeline',
-    label: 'Enterprise Asset Registry',
-    caption:
-      'Asset lifecycle tracking for the same fleet - detail view with the movement history timeline.',
-  },
-]
 
 const PROOF_POINTS = [
   { figure: '4', label: 'years shipping software.' },
@@ -531,72 +500,6 @@ function ThemeToggle() {
   )
 }
 
-function HeroShotStack() {
-  const [activeIndex, setActiveIndex] = useState(0)
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const timer = setInterval(() => {
-      setActiveIndex((index) => (index + 1) % HERO_SHOTS.length)
-    }, 5000)
-
-    return () => clearInterval(timer)
-  }, [])
-
-  const activeShot = HERO_SHOTS[activeIndex]
-
-  return (
-    <figure className="m-0 lg:pl-4">
-      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border bg-muted/30 shadow-2xl lg:rotate-1">
-        {HERO_SHOTS.map((shot, index) => (
-          <img
-            key={shot.src}
-            src={imageVariant(shot.src, 640)}
-            srcSet={`${imageVariant(shot.src, 640)} 640w, ${imageVariant(shot.src, 1280)} 1280w, ${shot.src} 1600w`}
-            sizes="(min-width: 1280px) 540px, (min-width: 1024px) 420px, calc(100vw - 48px)"
-            alt={index === activeIndex ? shot.alt : ''}
-            width={1600}
-            height={960}
-            loading={index === 0 ? 'eager' : 'lazy'}
-            fetchPriority={index === 0 ? 'high' : 'auto'}
-            className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ${
-              index === activeIndex ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-        ))}
-      </div>
-      <figcaption className="flex items-start justify-between gap-4 mt-3 lg:pl-1">
-        <p className="text-sm text-muted-foreground">
-          <span className="font-medium text-foreground">
-            {activeShot.label}
-          </span>{' '}
-          - {activeShot.caption}
-        </p>
-        <div className="flex shrink-0 -mr-1">
-          {HERO_SHOTS.map((shot, index) => (
-            <button
-              key={shot.src}
-              type="button"
-              onClick={() => setActiveIndex(index)}
-              aria-label={`Show ${shot.label}`}
-              aria-current={index === activeIndex}
-              className="size-6 grid place-items-center cursor-pointer"
-            >
-              {/* Button is 24px for the touch target minimum; the dot is 12px so the gaps stay tight. */}
-              <span
-                className={`size-3 rounded-full transition-colors ${
-                  index === activeIndex ? 'bg-foreground' : 'bg-foreground/25'
-                }`}
-              />
-            </button>
-          ))}
-        </div>
-      </figcaption>
-    </figure>
-  )
-}
-
 function HomePage() {
   const glassRef = useRef<HTMLElement>(null)
 
@@ -637,26 +540,26 @@ function HomePage() {
       </div>
 
       <main>
-        <section className="grid lg:grid-cols-[1.15fr_1fr] lg:items-center gap-12 p-6 mt-8 sm:mt-10 lg:mt-14 max-w-7xl mx-auto">
-          <div>
+        <section className="p-6 mt-8 sm:mt-10 lg:mt-14 max-w-7xl mx-auto">
+          <div className="flex flex-col items-center text-center">
             <p className="text-xs sm:text-sm font-medium tracking-[0.12em] sm:tracking-[0.2em] uppercase text-muted-foreground mb-5">
               Izzu Z. Fawwas · Software Engineer
             </p>
 
-            <h1 className="scroll-m-20 text-5xl sm:text-6xl lg:text-7xl font-extralight leading-[1.05] tracking-tight mb-6">
-              Measure twice,{' '}
+            <h1 className="scroll-m-20 text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-extralight leading-[1.05] tracking-tight mb-6">
+              Measure twice.{' '}
               <span className="font-extrabold whitespace-nowrap">
-                ship once.
+                Ship once.
               </span>
             </h1>
 
-            <p className="text-lg sm:text-xl text-muted-foreground max-w-[52ch] leading-relaxed">
+            <p className="text-lg sm:text-xl text-muted-foreground max-w-[52ch] mx-auto leading-relaxed">
               I build and maintain the frontends behind mining fleets, national
               procurement and asset registries - typed, tested, and shipped
               without breaking the people who use them daily.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 mt-10">
+            <div className="flex flex-wrap items-center justify-center gap-3 mt-10">
               <a
                 href="mailto:me@izzuzantyaf.com?subject=Hi%2C%20Let%27s%20Collaborate.&body=Hi%20Izzu%2C%20let%27s%20collaborate%20about..."
                 className="flex items-center gap-2 px-6 py-3 rounded-full bg-foreground text-background font-medium hover:opacity-90 transition-opacity"
@@ -665,13 +568,13 @@ function HomePage() {
               </a>
               <a
                 href="#experience"
-                className="flex items-center gap-2 px-6 py-3 rounded-full border font-medium hover:bg-accent hover:text-accent-foreground transition-colors"
+                className="flex items-center gap-2 px-6 py-3 rounded-full border border-foreground/30 font-medium hover:bg-accent hover:text-accent-foreground transition-colors"
               >
                 See the work
               </a>
             </div>
 
-            <ul className="flex flex-wrap gap-3 mt-8 list-none p-0 m-0">
+            <ul className="flex flex-wrap justify-center gap-3 mt-8 list-none p-0 m-0">
               {SOCIAL_LINKS.map((link) => (
                 <li key={link.label}>
                   <a
@@ -699,8 +602,6 @@ function HomePage() {
               ))}
             </ul>
           </div>
-
-          <HeroShotStack />
         </section>
 
         <section
@@ -709,7 +610,7 @@ function HomePage() {
         >
           <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
             {PROOF_POINTS.map((point) => (
-              <div key={point.label}>
+              <div key={point.label} className="text-center">
                 <dt className="text-5xl sm:text-6xl font-bold tabular-nums leading-none">
                   {point.figure}
                 </dt>

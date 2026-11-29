@@ -247,9 +247,6 @@ export function ScreenshotGallery({ galleries }: ScreenshotGalleryProps) {
                       height={960}
                       className="block w-full aspect-[16/10] object-cover"
                     />
-                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-2.5 pt-6 pb-2 text-left text-xs leading-snug text-white line-clamp-2">
-                      {screenshot.caption}
-                    </span>
                   </button>
                 </li>
               ))}
@@ -312,10 +309,13 @@ export function ScreenshotGallery({ galleries }: ScreenshotGalleryProps) {
             style={{
               transform: `translate3d(${zoom.x}px, ${zoom.y}px, 0) scale(${zoom.scale})`,
             }}
-            className={`relative max-h-[80vh] max-w-full w-auto h-auto rounded-lg shadow-2xl touch-none select-none ${
+            className={`relative max-h-[70vh] max-w-full w-auto h-auto rounded-lg shadow-2xl touch-none select-none ${
               zoom.scale > 1 ? 'cursor-grab' : 'cursor-zoom-in'
             }`}
           />
+          <p className="relative text-sm leading-snug text-white/85 text-center max-w-[60ch]">
+            {activeScreenshot.caption}
+          </p>
           <div className="relative flex items-center gap-2 text-white">
             <button
               type="button"

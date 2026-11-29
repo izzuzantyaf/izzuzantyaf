@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { ArrowUpRight, Monitor, Moon, Share2, Sun } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import { LiquidGlassFilter } from '../features/common/components/liquid-glass'
 import {
   ScreenshotGallery,
@@ -90,6 +90,7 @@ interface ExperienceRole {
 interface Experience {
   company: string
   logo: string
+  accent: string
   type: string
   duration: string
   location: string
@@ -101,6 +102,7 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
   {
     company: 'GovTech Procurement by Telkom Indonesia',
     logo: '/images/companies/govtech-procurement.webp',
+    accent: '#E6034F',
     type: 'Full-time',
     duration: '2 mos',
     location: 'Jakarta, Indonesia',
@@ -149,6 +151,7 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
   {
     company: 'Synapsis',
     logo: '/images/companies/synapsis.webp',
+    accent: '#29B2E6',
     type: 'Full-time',
     duration: '2 yrs 6 mos',
     location: 'Yogyakarta, Indonesia',
@@ -351,6 +354,7 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
   {
     company: 'Widya Wicara',
     logo: '/images/companies/widya-wicara.webp',
+    accent: '#275D8E',
     type: 'Full-time',
     duration: '1 yr 1 mo',
     location: 'Yogyakarta, Indonesia',
@@ -392,82 +396,74 @@ function renderTextWithLinks(text: string) {
 
 function ProfessionalExperiences() {
   return (
-    <section className="p-6 max-w-7xl mx-auto mt-16">
+    <section className="p-6 max-w-7xl mx-auto mt-20 sm:mt-24">
       <h2
         id="experience"
-        className="scroll-m-20 text-3xl sm:text-4xl font-semibold mb-10 scroll-mt-24"
+        className="scroll-m-20 text-4xl sm:text-5xl lg:text-6xl font-semibold mb-10 scroll-mt-24"
       >
         Professional Experiences
       </h2>
-      <div className="relative">
-        <div
-          aria-hidden
-          className="absolute left-5 sm:left-6 top-2 bottom-2 w-px bg-gray-200 dark:bg-gray-800"
-        />
-        {PROFESSIONAL_EXPERIENCES.map((exp) => (
-          <div
-            key={exp.company}
-            className="relative pl-14 sm:pl-20 pb-16 last:pb-0"
-          >
-            <img
-              src={imageVariant(exp.logo, 96)}
-              srcSet={`${imageVariant(exp.logo, 96)} 96w, ${exp.logo} 512w`}
-              sizes="48px"
-              alt=""
-              width={48}
-              height={48}
-              loading="lazy"
-              decoding="async"
-              className="absolute left-0 top-1 size-10 sm:size-12 bg-background object-contain"
-            />
-            <div className="min-w-0">
-              <a
-                href={exp.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group text-xl font-semibold hover:text-primary hover:underline transition-colors"
+      <div className="flex flex-col gap-14">
+        {PROFESSIONAL_EXPERIENCES.map((exp) =>
+          exp.roles.map((role) => (
+            <div
+              key={`${exp.company}-${role.title}`}
+              className="grid grid-cols-1 md:grid-cols-2 gap-6"
+            >
+              <div
+                style={{ '--brand': exp.accent } as CSSProperties}
+                className="min-h-40 rounded-xl bg-[color-mix(in_oklab,var(--brand)_12%,transparent)] p-6 dark:bg-[color-mix(in_oklab,var(--brand)_15%,transparent)]"
               >
-                {exp.company}
-                <ArrowUpRight
-                  size={16}
-                  className="inline-block align-baseline ml-1 text-muted-foreground/60 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200"
+                <img
+                  src={imageVariant(exp.logo, 96)}
+                  srcSet={`${imageVariant(exp.logo, 96)} 96w, ${exp.logo} 512w`}
+                  sizes="(min-width: 1024px) 96px, (min-width: 768px) 80px, 64px"
+                  alt={exp.company}
+                  width={96}
+                  height={96}
+                  loading="lazy"
+                  decoding="async"
+                  className="size-16 sm:size-20 lg:size-24 object-contain"
                 />
-              </a>
-              <p className="text-sm text-muted-foreground mt-0.5 tabular-nums">
-                {exp.duration}
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-10 mt-6">
-              {exp.roles.map((role) => (
-                <div key={role.title} className="min-w-0">
-                  <div className="max-w-[72ch]">
-                    <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground tabular-nums">
-                      {role.period}
-                    </p>
-                    <h3 className="text-lg font-semibold mt-1">{role.title}</h3>
-                    <ul className="flex flex-wrap gap-1.5 mt-2 list-none p-0 m-0">
-                      {role.stack.map((item) => (
-                        <li
-                          key={item}
-                          className="rounded-full border border-gray-200 dark:border-gray-800 px-2.5 py-0.5 text-xs text-muted-foreground"
-                        >
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="text-foreground leading-relaxed mt-4">
-                      {renderTextWithLinks(role.summary)}
-                    </p>
-                  </div>
-                  {role.galleries?.length ? (
-                    <ScreenshotGallery galleries={role.galleries} />
-                  ) : null}
+                <p className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold font-heading">
+                  {role.title}
+                </p>
+                <p className="mt-2 text-base sm:text-lg lg:text-xl font-normal">
+                  at {exp.company}
+                </p>
+                <p className="mt-1 text-base text-muted-foreground tabular-nums">
+                  {role.period}
+                </p>
+                <a
+                  href={exp.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex items-center gap-2 rounded-full border border-current px-4 py-2 text-sm font-medium"
+                >
+                  See company
+                  <ArrowUpRight size={14} />
+                </a>
+              </div>
+              <div className="min-h-40 rounded-xl bg-gray-100 p-6 leading-relaxed dark:bg-gray-900">
+                <h3 className="text-2xl lg:text-3xl font-semibold mb-3">
+                  Summary
+                </h3>
+                {renderTextWithLinks(role.summary)}
+              </div>
+              {role.galleries?.length ? (
+                <div className="min-h-40 md:col-span-2 rounded-xl bg-gray-100 p-6 dark:bg-gray-900">
+                  <h3 className="text-2xl lg:text-3xl font-semibold">
+                    Showcases
+                  </h3>
+                  <ScreenshotGallery
+                    galleries={role.galleries}
+                    showDescription={false}
+                  />
                 </div>
-              ))}
+              ) : null}
             </div>
-          </div>
-        ))}
+          )),
+        )}
       </div>
     </section>
   )

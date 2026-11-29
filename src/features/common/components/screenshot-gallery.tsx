@@ -21,6 +21,7 @@ export interface ScreenshotSet {
 
 interface ScreenshotGalleryProps {
   galleries: ScreenshotSet[]
+  showDescription?: boolean
 }
 
 // 3x2 grid: the sixth cell is the "show more" tile that opens focus mode.
@@ -51,7 +52,10 @@ function clampZoom(scale: number) {
   return Math.min(MAX_ZOOM, Math.max(1, scale))
 }
 
-export function ScreenshotGallery({ galleries }: ScreenshotGalleryProps) {
+export function ScreenshotGallery({
+  galleries,
+  showDescription = true,
+}: ScreenshotGalleryProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const [zoom, setZoom] = useState<ZoomState>(IDENTITY_ZOOM)
@@ -192,38 +196,37 @@ export function ScreenshotGallery({ galleries }: ScreenshotGalleryProps) {
 
   return (
     <div className="mt-6 min-w-0">
-      <div className="flex flex-wrap gap-2">
-        {galleries.map((gallery, index) => {
-          const isOpen = index === openIndex
+      {galleries.length > 1 ? (
+        <div className="flex flex-wrap gap-2">
+          {galleries.map((gallery, index) => {
+            const isOpen = index === openIndex
 
-          return (
-            <button
-              key={gallery.title}
-              type="button"
-              onClick={() => selectGallery(index)}
-              aria-expanded={isOpen}
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors cursor-pointer ${
-                isOpen
-                  ? 'border-primary/50 bg-accent text-accent-foreground'
-                  : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
-              }`}
-            >
-              <Images size={14} />
-              {gallery.title}
-              {/* Inherits the button color: muted-foreground on the open state's accent background is only 4.39:1. */}
-              <span className="text-xs tabular-nums">
-                {gallery.screenshots.length}
-              </span>
-            </button>
-          )
-        })}
-      </div>
+            return (
+              <button
+                key={gallery.title}
+                type="button"
+                onClick={() => selectGallery(index)}
+                aria-expanded={isOpen}
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors cursor-pointer ${
+                  isOpen
+                    ? 'border-primary/50 bg-accent text-accent-foreground'
+                    : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
+                }`}
+              >
+                {gallery.title}
+              </button>
+            )
+          })}
+        </div>
+      ) : null}
 
       {openGallery ? (
         <div className="mt-4">
-          <p className="text-sm text-muted-foreground">
-            {openGallery.description}
-          </p>
+          {showDescription ? (
+            <p className="text-sm text-muted-foreground">
+              {openGallery.description}
+            </p>
+          ) : null}
 
           <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 list-none p-0 m-0">
             {openGallery.screenshots

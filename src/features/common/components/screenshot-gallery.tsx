@@ -1,5 +1,11 @@
 import { ChevronLeft, ChevronRight, Images } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import {
+  type PointerEvent as ReactPointerEvent,
+  type WheelEvent as ReactWheelEvent,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
 import { imageVariant } from '../toolkits'
 
 export interface Screenshot {
@@ -20,14 +26,37 @@ interface ScreenshotGalleryProps {
 // 3x2 grid: the sixth cell is the "show more" tile that opens focus mode.
 const GRID_CELLS = 6
 const VISIBLE_SCREENSHOTS = GRID_CELLS - 1
+const MAX_ZOOM = 4
+const DOUBLE_TAP_ZOOM = 2.5
+
+interface ZoomState {
+  scale: number
+  x: number
+  y: number
+}
+
+interface PinchState {
+  distance: number
+  midpoint: { x: number; y: number }
+  zoom: ZoomState
+}
+
+const IDENTITY_ZOOM: ZoomState = { scale: 1, x: 0, y: 0 }
 
 function wrapIndex(index: number, offset: number, length: number) {
   return (index + offset + length) % length
 }
 
+function clampZoom(scale: number) {
+  return Math.min(MAX_ZOOM, Math.max(1, scale))
+}
+
 export function ScreenshotGallery({ galleries }: ScreenshotGalleryProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
+  const [zoom, setZoom] = useState<ZoomState>(IDENTITY_ZOOM)
+  const pointersRef = useRef(new Map<number, { x: number; y: number }>())
+  const pinchRef = useRef<PinchState | null>(null)
 
   const openGallery = openIndex === null ? null : galleries[openIndex]
   const screenshots = openGallery?.screenshots ?? []
@@ -46,6 +75,94 @@ export function ScreenshotGallery({ galleries }: ScreenshotGalleryProps) {
     )
   }
 
+  function startPinch() {
+    const [first, second] = [...pointersRef.current.values()]
+    if (!first || !second) {
+      pinchRef.current = null
+      return
+    }
+
+    pinchRef.current = {
+      distance: Math.hypot(first.x - second.x, first.y - second.y),
+      midpoint: { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 },
+      zoom,
+    }
+  }
+
+  function handlePointerDown(event: ReactPointerEvent<HTMLImageElement>) {
+    event.currentTarget.setPointerCapture(event.pointerId)
+    pointersRef.current.set(event.pointerId, {
+      x: event.clientX,
+      y: event.clientY,
+    })
+
+    if (pointersRef.current.size === 2) startPinch()
+  }
+
+  function handlePointerMove(event: ReactPointerEvent<HTMLImageElement>) {
+    const pointers = pointersRef.current
+    const previous = pointers.get(event.pointerId)
+    if (!previous) return
+
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
+
+    const pinch = pinchRef.current
+    if (pinch && pointers.size === 2) {
+      const [first, second] = [...pointers.values()]
+      if (!first || !second) return
+
+      const distance = Math.hypot(first.x - second.x, first.y - second.y)
+      setZoom({
+        scale: clampZoom(pinch.zoom.scale * (distance / pinch.distance)),
+        x: pinch.zoom.x + (first.x + second.x) / 2 - pinch.midpoint.x,
+        y: pinch.zoom.y + (first.y + second.y) / 2 - pinch.midpoint.y,
+      })
+      return
+    }
+
+    if (pointers.size === 1 && zoom.scale > 1) {
+      setZoom({
+        scale: zoom.scale,
+        x: zoom.x + event.clientX - previous.x,
+        y: zoom.y + event.clientY - previous.y,
+      })
+    }
+  }
+
+  function handlePointerEnd(event: ReactPointerEvent<HTMLImageElement>) {
+    pointersRef.current.delete(event.pointerId)
+    if (pointersRef.current.size < 2) pinchRef.current = null
+  }
+
+  function toggleZoom() {
+    setZoom((current) =>
+      current.scale > 1
+        ? IDENTITY_ZOOM
+        : { scale: DOUBLE_TAP_ZOOM, x: 0, y: 0 },
+    )
+  }
+
+  // Trackpads report pinch as ctrl+wheel, so this covers both.
+  function handleWheel(event: ReactWheelEvent<HTMLImageElement>) {
+    const scale = clampZoom(zoom.scale * Math.exp(-event.deltaY / 300))
+    if (scale === 1) {
+      setZoom(IDENTITY_ZOOM)
+      return
+    }
+
+    // Zoom around the cursor: keep the point under it on the same content spot.
+    const rect = event.currentTarget.getBoundingClientRect()
+    const ratio = scale / zoom.scale
+    const dx = event.clientX - (rect.left + rect.width / 2)
+    const dy = event.clientY - (rect.top + rect.height / 2)
+
+    setZoom({
+      scale,
+      x: dx - ratio * (dx - zoom.x),
+      y: dy - ratio * (dy - zoom.y),
+    })
+  }
+
   useEffect(() => {
     if (activeIndex === null) return
 
@@ -60,6 +177,8 @@ export function ScreenshotGallery({ galleries }: ScreenshotGalleryProps) {
           index === null ? index : wrapIndex(index, 1, screenshots.length),
         )
     }
+
+    setZoom(IDENTITY_ZOOM)
 
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -182,7 +301,20 @@ export function ScreenshotGallery({ galleries }: ScreenshotGalleryProps) {
             srcSet={`${imageVariant(activeScreenshot.src, 640)} 640w, ${imageVariant(activeScreenshot.src, 1280)} 1280w, ${activeScreenshot.src} 1600w`}
             sizes="(min-width: 1024px) 1280px, 100vw"
             alt={activeScreenshot.caption}
-            className="relative max-h-[80vh] max-w-full w-auto h-auto rounded-lg shadow-2xl"
+            // Without this the browser starts a native image drag and pointermove stops.
+            draggable={false}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerEnd}
+            onPointerCancel={handlePointerEnd}
+            onDoubleClick={toggleZoom}
+            onWheel={handleWheel}
+            style={{
+              transform: `translate3d(${zoom.x}px, ${zoom.y}px, 0) scale(${zoom.scale})`,
+            }}
+            className={`relative max-h-[80vh] max-w-full w-auto h-auto rounded-lg shadow-2xl touch-none select-none ${
+              zoom.scale > 1 ? 'cursor-grab' : 'cursor-zoom-in'
+            }`}
           />
           <div className="relative flex items-center gap-2 text-white">
             <button

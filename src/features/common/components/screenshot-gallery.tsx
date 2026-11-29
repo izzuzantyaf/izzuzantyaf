@@ -17,6 +17,10 @@ interface ScreenshotGalleryProps {
   galleries: ScreenshotSet[]
 }
 
+// 3x2 grid: the sixth cell is the "show more" tile that opens focus mode.
+const GRID_CELLS = 6
+const VISIBLE_SCREENSHOTS = GRID_CELLS - 1
+
 function wrapIndex(index: number, offset: number, length: number) {
   return (index + offset + length) % length
 }
@@ -29,6 +33,7 @@ export function ScreenshotGallery({ galleries }: ScreenshotGalleryProps) {
   const screenshots = openGallery?.screenshots ?? []
   const activeScreenshot =
     activeIndex === null ? null : screenshots[activeIndex]
+  const nextScreenshot = screenshots[VISIBLE_SCREENSHOTS]
 
   function toggleGallery(index: number) {
     setActiveIndex(null)
@@ -101,32 +106,65 @@ export function ScreenshotGallery({ galleries }: ScreenshotGalleryProps) {
             {openGallery.description}
           </p>
 
-          <ul className="mt-3 flex snap-x gap-3 overflow-x-auto list-none p-0 m-0 pb-2">
-            {openGallery.screenshots.map((screenshot, index) => (
-              <li key={screenshot.src} className="w-72 shrink-0 snap-start">
+          <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 list-none p-0 m-0">
+            {openGallery.screenshots
+              .slice(0, VISIBLE_SCREENSHOTS)
+              .map((screenshot, index) => (
+                <li key={screenshot.src} className="min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex(index)}
+                    aria-label={`View screenshot: ${screenshot.caption}`}
+                    className="relative block w-full overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800 hover:border-primary/50 transition-colors cursor-zoom-in"
+                  >
+                    <img
+                      src={imageVariant(screenshot.src, 640)}
+                      srcSet={`${imageVariant(screenshot.src, 640)} 640w, ${imageVariant(screenshot.src, 1280)} 1280w`}
+                      sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      width={1600}
+                      height={960}
+                      className="block w-full aspect-[16/10] object-cover"
+                    />
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-2.5 pt-6 pb-2 text-left text-xs leading-snug text-white line-clamp-2">
+                      {screenshot.caption}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            {openGallery.screenshots.length > VISIBLE_SCREENSHOTS ? (
+              <li className="min-w-0">
                 <button
                   type="button"
-                  onClick={() => setActiveIndex(index)}
-                  aria-label={`View screenshot: ${screenshot.caption}`}
-                  className="relative block w-full overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800 hover:border-primary/50 transition-colors cursor-zoom-in"
+                  onClick={() => setActiveIndex(VISIBLE_SCREENSHOTS)}
+                  aria-label={`Open focus view of all ${openGallery.screenshots.length} screenshots`}
+                  className="relative block w-full aspect-[16/10] overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800 hover:border-primary/50 transition-colors cursor-zoom-in"
                 >
-                  <img
-                    src={imageVariant(screenshot.src, 640)}
-                    srcSet={`${imageVariant(screenshot.src, 640)} 640w, ${imageVariant(screenshot.src, 1280)} 1280w`}
-                    sizes="288px"
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    width={1600}
-                    height={960}
-                    className="block w-full aspect-[16/10] object-cover"
-                  />
-                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-3 pt-6 pb-2.5 text-left text-xs leading-snug text-white">
-                    {screenshot.caption}
+                  {nextScreenshot ? (
+                    <img
+                      src={imageVariant(nextScreenshot.src, 640)}
+                      srcSet={`${imageVariant(nextScreenshot.src, 640)} 640w, ${imageVariant(nextScreenshot.src, 1280)} 1280w`}
+                      sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      width={1600}
+                      height={960}
+                      className="block size-full scale-110 object-cover blur-md"
+                    />
+                  ) : null}
+                  <span className="absolute inset-0 flex flex-col items-center justify-center gap-0.5 bg-white/50 text-foreground dark:bg-black/55 dark:text-white">
+                    <Images size={18} />
+                    <span className="text-sm font-medium">Show more</span>
+                    <span className="text-xs tabular-nums">
+                      +{openGallery.screenshots.length - VISIBLE_SCREENSHOTS}
+                    </span>
                   </span>
                 </button>
               </li>
-            ))}
+            ) : null}
           </ul>
         </div>
       ) : null}

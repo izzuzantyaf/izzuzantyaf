@@ -187,16 +187,20 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
                 caption: 'Use case section grouping the platform by role',
               },
               {
+                src: '/images/experience/website/synapsis-iot-solutions.webp',
+                caption: 'Industry tabs for IoT solutions and AI PPE detection',
+              },
+              {
+                src: '/images/experience/website/synapsis-report-landing.webp',
+                caption: 'Gated report landing page with download',
+              },
+              {
                 src: '/images/experience/website/synapsis-integration.webp',
                 caption: 'Integration section with API and AI module cards',
               },
               {
                 src: '/images/experience/website/synapsis-nearon-features.webp',
                 caption: 'IoT dashboard feature carousel',
-              },
-              {
-                src: '/images/experience/website/synapsis-iot-solutions.webp',
-                caption: 'Industry tabs for IoT solutions and AI PPE detection',
               },
               {
                 src: '/images/experience/website/synapsis-insight-reports.webp',
@@ -209,10 +213,6 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
               {
                 src: '/images/experience/website/synapsis-mining-page.webp',
                 caption: 'Campaign landing page for mining',
-              },
-              {
-                src: '/images/experience/website/synapsis-report-landing.webp',
-                caption: 'Gated report landing page with download',
               },
               {
                 src: '/images/experience/website/synapsis-report-testimonials.webp',
@@ -257,6 +257,20 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
                 caption: 'Daily activity board of pending and scheduled jobs',
               },
               {
+                src: '/images/experience/tos/tos-pressure-recommendation.webp',
+                caption:
+                  'Pressure recommendation matrix per load and inflation range',
+              },
+              {
+                src: '/images/experience/tos/tos-tyre-change-configuration.webp',
+                caption: 'Tyre change configuration table with serial numbers',
+              },
+              {
+                src: '/images/experience/tos/tos-tyre-card.webp',
+                caption:
+                  'Tyre card report preview with unit and position filters',
+              },
+              {
                 src: '/images/experience/tos/tos-unit-model-setup.webp',
                 caption:
                   'Unit model setup, mapping axle positions and load percentages',
@@ -267,18 +281,9 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
                   'Tyre change form with a drag and drop axle position diagram',
               },
               {
-                src: '/images/experience/tos/tos-tyre-change-configuration.webp',
-                caption: 'Tyre change configuration table with serial numbers',
-              },
-              {
                 src: '/images/experience/tos/tos-pressure-check.webp',
                 caption:
                   'Pressure check form flagging under and over pressure tyres',
-              },
-              {
-                src: '/images/experience/tos/tos-pressure-recommendation.webp',
-                caption:
-                  'Pressure recommendation matrix per load and inflation range',
               },
               {
                 src: '/images/experience/tos/tos-tread-depth-check.webp',
@@ -289,11 +294,6 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
                 src: '/images/experience/tos/tos-tyre-damage-report.webp',
                 caption:
                   'Tyre damage report with drag and drop photo evidence uploads',
-              },
-              {
-                src: '/images/experience/tos/tos-tyre-card.webp',
-                caption:
-                  'Tyre card report preview with unit and position filters',
               },
               {
                 src: '/images/experience/tos/tos-tyre-performance-report.webp',
@@ -324,22 +324,22 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
                   'Incoming asset form with supporting document and handover fields',
               },
               {
-                src: '/images/experience/ear/ear-asset-list.webp',
+                src: '/images/experience/ear/ear-asset-detail.webp',
                 caption:
-                  'Minor and major asset list with search and pagination',
+                  'Registered asset detail with general information and QR preview',
               },
               {
                 src: '/images/experience/ear/ear-table-settings.webp',
                 caption: 'Table settings for choosing which columns to show',
               },
               {
-                src: '/images/experience/ear/ear-asset-detail.webp',
-                caption:
-                  'Registered asset detail with general information and QR preview',
-              },
-              {
                 src: '/images/experience/ear/ear-asset-card.webp',
                 caption: 'Asset card PDF with QR code',
+              },
+              {
+                src: '/images/experience/ear/ear-asset-list.webp',
+                caption:
+                  'Minor and major asset list with search and pagination',
               },
             ],
           },

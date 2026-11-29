@@ -41,10 +41,10 @@ const HERO_SHOTS = [
 ]
 
 const PROOF_POINTS = [
-  { figure: '4', label: 'years shipping software' },
-  { figure: '3', label: 'platforms shipped end to end' },
-  { figure: '2.5s', label: 'LCP on website pages' },
-  { figure: '450', label: 'test cases bootstrapped' },
+  { figure: '4', label: 'years shipping software.' },
+  { figure: '3', label: 'platforms shipped end to end.' },
+  { figure: '2.5s', label: 'LCP on website pages.' },
+  { figure: '450', label: 'test cases bootstrapped.' },
 ]
 
 export const Route = createFileRoute('/')({ component: HomePage })
@@ -128,17 +128,17 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
               {
                 src: '/images/experience/inaproc/inaproc-pencarian-pintar.webp',
                 caption:
-                  'Buyer catalogue home with the "Pencarian Pintar" AI search toggle',
+                  'Buyer catalogue home with the "Pencarian Pintar" AI search toggle.',
               },
               {
                 src: '/images/experience/inaproc/inaproc-smart-search-results.webp',
                 caption:
-                  "Results matched by embedding similarity, with recommendations ranked against the buyer's own region",
+                  "Results matched by embedding similarity, with recommendations ranked against the buyer's own region.",
               },
               {
                 src: '/images/experience/inaproc/inaproc-curation-history.webp',
                 caption:
-                  'Curation change history in the admin portal, with old and new values per event',
+                  'Curation change history in the admin portal, with old and new values per event.',
               },
             ],
           },
@@ -175,61 +175,62 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
               {
                 src: '/images/experience/website/synapsis-home-hero-iot.webp',
                 caption:
-                  'Home hero for the integrated IoT and AI platform, with language switcher',
+                  'Home hero for the integrated IoT and AI platform, with language switcher.',
               },
               {
                 src: '/images/experience/website/synapsis-report-chapter.webp',
                 caption:
-                  'Gated report page with the e-book download call to action',
+                  'Gated report page with the e-book download call to action.',
               },
               {
                 src: '/images/experience/website/synapsis-use-cases.webp',
-                caption: 'Use case section grouping the platform by role',
+                caption: 'Use case section grouping the platform by role.',
               },
               {
                 src: '/images/experience/website/synapsis-iot-solutions.webp',
-                caption: 'Industry tabs for IoT solutions and AI PPE detection',
+                caption:
+                  'Industry tabs for IoT solutions and AI PPE detection.',
               },
               {
                 src: '/images/experience/website/synapsis-report-landing.webp',
-                caption: 'Gated report landing page with download',
+                caption: 'Gated report landing page with download.',
               },
               {
                 src: '/images/experience/website/synapsis-integration.webp',
-                caption: 'Integration section with API and AI module cards',
+                caption: 'Integration section with API and AI module cards.',
               },
               {
                 src: '/images/experience/website/synapsis-nearon-features.webp',
-                caption: 'IoT dashboard feature carousel',
+                caption: 'IoT dashboard feature carousel.',
               },
               {
                 src: '/images/experience/website/synapsis-insight-reports.webp',
-                caption: 'Insight report listing',
+                caption: 'Insight report listing.',
               },
               {
                 src: '/images/experience/website/synapsis-video-insight.webp',
-                caption: 'Video insight and media coverage cards',
+                caption: 'Video insight and media coverage cards.',
               },
               {
                 src: '/images/experience/website/synapsis-mining-page.webp',
-                caption: 'Campaign landing page for mining',
+                caption: 'Campaign landing page for mining.',
               },
               {
                 src: '/images/experience/website/synapsis-report-testimonials.webp',
-                caption: 'Operations leader testimonials as social proof',
+                caption: 'Operations leader testimonials as social proof.',
               },
               {
                 src: '/images/experience/website/synapsis-report-form.webp',
-                caption: 'Lead capture form for the report download',
+                caption: 'Lead capture form for the report download.',
               },
               {
                 src: '/images/experience/website/synapsis-smart-iot-dashboard.webp',
-                caption: 'Video modal for the smart IoT dashboard',
+                caption: 'Video modal for the smart IoT dashboard.',
               },
               {
                 src: '/images/experience/website/synapsis-predictive-intelligence.webp',
                 caption:
-                  'Predictive intelligence section with the live dashboard',
+                  'Predictive intelligence section with the live dashboard.',
               },
             ],
           },
@@ -250,62 +251,62 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
               {
                 src: '/images/experience/tos/tos-dashboard.webp',
                 caption:
-                  'Dashboard with tyre consumption and scrap performance charts',
+                  'Dashboard with tyre consumption and scrap performance charts.',
               },
               {
                 src: '/images/experience/tos/tos-daily-activity.webp',
-                caption: 'Daily activity board of pending and scheduled jobs',
+                caption: 'Daily activity board of pending and scheduled jobs.',
               },
               {
                 src: '/images/experience/tos/tos-pressure-recommendation.webp',
                 caption:
-                  'Pressure recommendation matrix per load and inflation range',
+                  'Pressure recommendation matrix per load and inflation range.',
               },
               {
                 src: '/images/experience/tos/tos-tyre-change-configuration.webp',
-                caption: 'Tyre change configuration table with serial numbers',
+                caption: 'Tyre change configuration table with serial numbers.',
               },
               {
                 src: '/images/experience/tos/tos-tyre-card.webp',
                 caption:
-                  'Tyre card report preview with unit and position filters',
+                  'Tyre card report preview with unit and position filters.',
               },
               {
                 src: '/images/experience/tos/tos-unit-model-setup.webp',
                 caption:
-                  'Unit model setup, mapping axle positions and load percentages',
+                  'Unit model setup, mapping axle positions and load percentages.',
               },
               {
                 src: '/images/experience/tos/tos-tyre-change.webp',
                 caption:
-                  'Tyre change form with a drag and drop axle position diagram',
+                  'Tyre change form with a drag and drop axle position diagram.',
               },
               {
                 src: '/images/experience/tos/tos-pressure-check.webp',
                 caption:
-                  'Pressure check form flagging under and over pressure tyres',
+                  'Pressure check form flagging under and over pressure tyres.',
               },
               {
                 src: '/images/experience/tos/tos-tread-depth-check.webp',
                 caption:
-                  'Tread depth check list with readings per tyre position',
+                  'Tread depth check list with readings per tyre position.',
               },
               {
                 src: '/images/experience/tos/tos-tyre-damage-report.webp',
                 caption:
-                  'Tyre damage report with drag and drop photo evidence uploads',
+                  'Tyre damage report with drag and drop photo evidence uploads.',
               },
               {
                 src: '/images/experience/tos/tos-tyre-performance-report.webp',
-                caption: 'Generated tyre performance report preview',
+                caption: 'Generated tyre performance report preview.',
               },
               {
                 src: '/images/experience/tos/tos-inventory-report.webp',
-                caption: 'Tyre inventory report ready to export',
+                caption: 'Tyre inventory report ready to export.',
               },
               {
                 src: '/images/experience/tos/tos-budget-forecasting.webp',
-                caption: 'Versioned budget forecasting list',
+                caption: 'Versioned budget forecasting list.',
               },
             ],
           },
@@ -316,30 +317,30 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
             screenshots: [
               {
                 src: '/images/experience/ear/ear-asset-movement-history.webp',
-                caption: 'Asset movement history timeline',
+                caption: 'Asset movement history timeline.',
               },
               {
                 src: '/images/experience/ear/ear-incoming-asset.webp',
                 caption:
-                  'Incoming asset form with supporting document and handover fields',
+                  'Incoming asset form with supporting document and handover fields.',
               },
               {
                 src: '/images/experience/ear/ear-asset-detail.webp',
                 caption:
-                  'Registered asset detail with general information and QR preview',
+                  'Registered asset detail with general information and QR preview.',
               },
               {
                 src: '/images/experience/ear/ear-table-settings.webp',
-                caption: 'Table settings for choosing which columns to show',
+                caption: 'Table settings for choosing which columns to show.',
               },
               {
                 src: '/images/experience/ear/ear-asset-card.webp',
-                caption: 'Asset card PDF with QR code',
+                caption: 'Asset card PDF with QR code.',
               },
               {
                 src: '/images/experience/ear/ear-asset-list.webp',
                 caption:
-                  'Minor and major asset list with search and pagination',
+                  'Minor and major asset list with search and pagination.',
               },
             ],
           },

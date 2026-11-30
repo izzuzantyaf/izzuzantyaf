@@ -7,6 +7,8 @@ import type { ScreenshotSet } from './screenshot-gallery'
 interface ScreenshotCarouselProps {
   galleries: ScreenshotSet[]
   showDescription?: boolean
+  // Brand color for the leading product name in the headline.
+  accent?: string
 }
 
 const AUTOPLAY_MS = 4500
@@ -36,6 +38,7 @@ function easeInOutCubic(progress: number) {
 export function ScreenshotCarousel({
   galleries,
   showDescription = true,
+  accent,
 }: ScreenshotCarouselProps) {
   const [openIndex, setOpenIndex] = useState(0)
   const [active, setActive] = useState(0)
@@ -250,10 +253,20 @@ export function ScreenshotCarousel({
 
   if (!openGallery) return null
 
+  // The headline is the first line of the title: it takes the brand color,
+  // everything after the newline stays body color.
+  const [headline, ...headlineRest] = openGallery.title.split('\n')
+
   return (
     <div ref={rootRef} className="mt-4 min-w-0">
       <h3 className="max-w-[70ch] whitespace-pre-line px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] text-3xl font-semibold sm:text-4xl md:text-4xl lg:text-5xl">
-        {galleries[0].title.replace('. ', '.\n')}
+        <span
+          className="font-extrabold"
+          style={accent ? { color: accent } : undefined}
+        >
+          {headline}
+        </span>
+        {headlineRest.length > 0 ? `\n${headlineRest.join('\n')}` : null}
       </h3>
       {galleries.length > 1 ? (
         <div className="mt-5 px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]">
@@ -274,7 +287,7 @@ export function ScreenshotCarousel({
                       : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
-                  {gallery.navLabel ?? gallery.title.split('.')[0]}
+                  {gallery.navLabel ?? gallery.title.split('\n')[0]}
                 </button>
               )
             })}
@@ -298,7 +311,7 @@ export function ScreenshotCarousel({
         onPointerMove={handlePointerMove}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
-        aria-label={`${openGallery.title.split('.')[0]} screenshots`}
+        aria-label={`${openGallery.title.split('\n')[0]} screenshots`}
         className="mt-4 flex snap-x snap-mandatory gap-6 overflow-x-auto px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] pb-1 list-none m-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {screenshots.map((screenshot, index) => {

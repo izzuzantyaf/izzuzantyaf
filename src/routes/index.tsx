@@ -90,7 +90,7 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
           'Works on INAPROC (https://katalog.inaproc.id), LKPP\'s national e-procurement platform, inside a Turborepo monorepo of 13 Next.js apps and 11 shared packages on a federated GraphQL layer with schema-driven codegen, and shipped PPK punishment validation at checkout, mandatory curation revision with its change history, and the "Pencarian Pintar" AI search, where queries are matched by embedding similarity and results are ranked against the buyer\'s own region. Bootstrapped unit testing for the buyer checkout scope with Vitest and Testing Library (~450 cases across 80 files) plus a Playwright happy-flow recorder, and keeps codegen, typecheck and lint clean one PR per ticket.',
         galleries: [
           {
-            title: "INAPROC. Indonesia's national procurement platform.",
+            title: "INAPROC.\nIndonesia's national procurement platform.",
             description:
               'National e-procurement catalogue (https://katalog.inaproc.id) where buyers search certified products and sellers submit curation changes.',
             screenshots: [
@@ -138,7 +138,7 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
           'Built a self-service workflow the marketing team runs on its own, replacing one-off content requests. Improved and maintained https://synapsis.id to LCP under 2.5s and CLS under 0.1, added multi-language routing, and built the Strapi plugins the marketing team relies on: live preview before publish, a Tiptap rich text editor, and CSV/Excel export. Migrated the entire TOS codebase from SWR to TanStack Query and moved the website to a feature-oriented architecture, working with AI agents, repository rules and MCPs for 30% to 50% faster deliveries without trading away code quality.',
         galleries: [
           {
-            title: 'Synapsis website.',
+            title: "synapsis.id\nSynapsis's company website.",
             description:
               'Company website (https://synapsis.id) with Strapi-driven campaigns, insight reports and lead capture forms.',
             screenshots: [
@@ -202,7 +202,7 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
           'Built the Tyre Operating System (TOS) and Enterprise Asset Registry (EAR) web apps to 100% of their specification requirement and Figma design, working daily in Scrum with system analysts, backend engineers, designers and PMs. Delivered the TOS modules end to end, from tyre change, pressure check, tread depth and daily activity to master data and the ECharts reporting suite, along with permission-aware menus, actions and cost fields. Cut PDF render time by 80%, built the reusable Select, SectionTitle, TableActionButton and status-switch modal components, and introduced the feature-oriented architecture both apps still follow.',
         galleries: [
           {
-            title: 'Madhani One. Mining operation platform.',
+            title: 'Madhani One.\nMining operation platform.',
             navLabel: 'Tyre Operating System',
             description:
               'Tyre management for mining fleets: condition monitoring, data entry, and reporting.',
@@ -258,7 +258,7 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
             ],
           },
           {
-            title: 'Enterprise Asset Registry (EAR)',
+            title: 'Madhani One.\nEnterprise Asset Registry (EAR).',
             navLabel: 'Enterprise Asset Registry',
             description:
               'Asset registry for incoming, in use, transferred, and disposed company assets.',
@@ -402,6 +402,7 @@ function ProfessionalExperiences() {
                       <ScreenshotCarousel
                         galleries={role.galleries}
                         showDescription={false}
+                        accent={exp.accent}
                       />
                     </div>
                   </div>

@@ -258,7 +258,7 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
             ],
           },
           {
-            title: 'Madhani One.\nEnterprise Asset Registry (EAR).',
+            title: 'Madhani One.\nMining operation platform.',
             navLabel: 'Enterprise Asset Registry',
             description:
               'Asset registry for incoming, in use, transferred, and disposed company assets.',

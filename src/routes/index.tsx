@@ -362,68 +362,70 @@ function ProfessionalExperiences() {
       >
         Professional Experiences.
       </h2>
-      <div className="flex flex-col gap-14">
-        {PROFESSIONAL_EXPERIENCES.map((exp) =>
-          exp.roles.map((role) => (
-            <div
-              key={`${exp.company}-${role.title}`}
-              className="grid grid-cols-1 md:grid-cols-2 gap-6"
-            >
+      <div className="flex flex-col gap-36 sm:gap-48">
+        {PROFESSIONAL_EXPERIENCES.map((exp) => (
+          <div key={exp.company} className="flex flex-col gap-8 sm:gap-10">
+            {exp.roles.map((role) => (
               <div
-                style={{ '--brand': exp.accent } as CSSProperties}
-                className="min-h-40 rounded-xl bg-[color-mix(in_oklab,var(--brand)_12%,transparent)] p-6 dark:bg-[color-mix(in_oklab,var(--brand)_15%,transparent)]"
+                key={`${exp.company}-${role.title}`}
+                className="grid grid-cols-1 md:grid-cols-2 gap-6"
               >
-                <img
-                  src={imageVariant(exp.logo, 96)}
-                  srcSet={`${imageVariant(exp.logo, 96)} 96w, ${exp.logo} 512w`}
-                  sizes="(min-width: 1024px) 96px, (min-width: 768px) 80px, 64px"
-                  alt={exp.company}
-                  width={96}
-                  height={96}
-                  loading="lazy"
-                  decoding="async"
-                  className="size-16 sm:size-20 lg:size-24 object-contain"
-                />
-                <p className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold font-heading">
-                  {role.title}
-                </p>
-                <p className="mt-2 text-base sm:text-lg lg:text-xl font-normal">
-                  at {exp.company}
-                </p>
-                <p className="mt-1 text-base text-muted-foreground tabular-nums">
-                  {role.period}
-                </p>
-                <a
-                  href={exp.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 rounded-full border border-current px-4 py-2 text-sm font-medium"
+                <div
+                  style={{ '--brand': exp.accent } as CSSProperties}
+                  className="min-h-40 rounded-xl bg-[color-mix(in_oklab,var(--brand)_12%,transparent)] p-6 dark:bg-[color-mix(in_oklab,var(--brand)_15%,transparent)]"
                 >
-                  See company
-                  <ArrowUpRight size={14} />
-                </a>
-              </div>
-              <div className="min-h-40 rounded-xl bg-neutral-100 p-6 leading-relaxed dark:bg-neutral-900">
-                <h3 className="text-2xl lg:text-3xl font-semibold mb-3">
-                  Summary
-                </h3>
-                {renderTextWithLinks(role.summary)}
-              </div>
-              {role.galleries?.length ? (
-                <div className="min-h-40 md:col-span-2">
-                  {/* Full bleed: the carousel owns the viewport edge, not the
-                      section container. */}
-                  <div className="relative left-1/2 w-screen -translate-x-1/2">
-                    <ScreenshotCarousel
-                      galleries={role.galleries}
-                      showDescription={false}
-                    />
-                  </div>
+                  <img
+                    src={imageVariant(exp.logo, 96)}
+                    srcSet={`${imageVariant(exp.logo, 96)} 96w, ${exp.logo} 512w`}
+                    sizes="(min-width: 1024px) 96px, (min-width: 768px) 80px, 64px"
+                    alt={exp.company}
+                    width={96}
+                    height={96}
+                    loading="lazy"
+                    decoding="async"
+                    className="size-16 sm:size-20 lg:size-24 object-contain"
+                  />
+                  <p className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold font-heading">
+                    {role.title}
+                  </p>
+                  <p className="mt-2 text-base sm:text-lg lg:text-xl font-normal">
+                    at {exp.company}
+                  </p>
+                  <p className="mt-1 text-base text-muted-foreground tabular-nums">
+                    {role.period}
+                  </p>
+                  <a
+                    href={exp.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex items-center gap-2 rounded-full border border-current px-4 py-2 text-sm font-medium"
+                  >
+                    See company
+                    <ArrowUpRight size={14} />
+                  </a>
                 </div>
-              ) : null}
-            </div>
-          )),
-        )}
+                <div className="min-h-40 rounded-xl bg-neutral-100 p-6 leading-relaxed dark:bg-neutral-900">
+                  <h3 className="text-2xl lg:text-3xl font-semibold mb-3">
+                    Summary
+                  </h3>
+                  {renderTextWithLinks(role.summary)}
+                </div>
+                {role.galleries?.length ? (
+                  <div className="min-h-40 md:col-span-2">
+                    {/* Full bleed: the carousel owns the viewport edge, not the
+                      section container. */}
+                    <div className="relative left-1/2 w-screen -translate-x-1/2">
+                      <ScreenshotCarousel
+                        galleries={role.galleries}
+                        showDescription={false}
+                      />
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        ))}
       </div>
     </section>
   )

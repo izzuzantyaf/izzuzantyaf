@@ -246,7 +246,7 @@ export function ScreenshotCarousel({
       </h3>
       {galleries.length > 1 ? (
         <div className="mt-5 px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]">
-          <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-neutral-100 p-1.5 dark:bg-neutral-900">
+          <div className="inline-flex max-w-full items-center gap-1 overflow-x-auto whitespace-nowrap rounded-full bg-neutral-100 p-1.5 dark:bg-neutral-900">
             {galleries.map((gallery, index) => {
               const isOpen = index === openIndex
 
@@ -257,7 +257,7 @@ export function ScreenshotCarousel({
                   onClick={() => selectGallery(index)}
                   aria-expanded={isOpen}
                   className={cn(
-                    'rounded-full px-5 py-2.5 text-sm font-medium transition-colors cursor-pointer',
+                    'shrink-0 rounded-full px-5 py-2.5 text-sm font-medium transition-colors cursor-pointer',
                     isOpen
                       ? 'bg-foreground text-background'
                       : 'text-muted-foreground hover:text-foreground',

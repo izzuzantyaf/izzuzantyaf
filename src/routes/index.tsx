@@ -2,10 +2,8 @@ import { createFileRoute } from '@tanstack/react-router'
 import { ArrowUpRight, Monitor, Moon, Share2, Sun } from 'lucide-react'
 import { type CSSProperties, useRef } from 'react'
 import { LiquidGlassFilter } from '../features/common/components/liquid-glass'
-import {
-  ScreenshotGallery,
-  type ScreenshotSet,
-} from '../features/common/components/screenshot-gallery'
+import { ScreenshotCarousel } from '../features/common/components/screenshot-carousel'
+import type { ScreenshotSet } from '../features/common/components/screenshot-gallery'
 import { useTheme } from '../features/common/theme'
 import { imageVariant } from '../features/common/toolkits'
 
@@ -424,7 +422,7 @@ function ProfessionalExperiences() {
                   <h3 className="text-2xl lg:text-3xl font-semibold">
                     Showcases
                   </h3>
-                  <ScreenshotGallery
+                  <ScreenshotCarousel
                     galleries={role.galleries}
                     showDescription={false}
                   />

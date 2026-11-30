@@ -1,4 +1,5 @@
 import { Pause, Play } from 'lucide-react'
+import type { PointerEvent, TouchEvent, WheelEvent } from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { cn, imageVariant } from '../toolkits'
 import type { ScreenshotSet } from './screenshot-gallery'
@@ -13,6 +14,9 @@ const AUTOPLAY_MS = 4500
 // the only way to make the glide slow enough to read.
 const SCROLL_DURATION_MS = 1000
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
+// A drag, swipe or trackpad flick only counts once it is clearly horizontal and
+// has travelled far enough, so vertical page scrolling never stops the slideshow.
+const SWIPE_THRESHOLD_PX = 32
 
 function easeInOutCubic(progress: number) {
   return progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2
@@ -25,8 +29,12 @@ export function ScreenshotCarousel({
   const [openIndex, setOpenIndex] = useState(0)
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
+  // Autoplay only runs while the carousel is actually on screen.
+  const [inView, setInView] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLUListElement>(null)
   const frameRef = useRef<number | null>(null)
+  const gestureRef = useRef({ x: 0, y: 0, wheelX: 0, wheelY: 0 })
 
   const openGallery = galleries[openIndex] ?? galleries[0]
   const screenshots = openGallery?.screenshots ?? []
@@ -114,46 +122,134 @@ export function ScreenshotCarousel({
     setActive(0)
   }
 
+  // Jumping to a slide is a deliberate choice, so it takes over from autoplay.
+  function jumpToSlide(index: number) {
+    setPaused(true)
+    scrollToSlide(index)
+  }
+
+  // Dragging, swiping or wheel-scrolling hands control to the user as well.
+  function takeOver() {
+    cancelScroll()
+    setPaused(true)
+  }
+
+  function startGesture(x: number, y: number) {
+    gestureRef.current.x = x
+    gestureRef.current.y = y
+  }
+
+  function trackGesture(x: number, y: number) {
+    const dx = x - gestureRef.current.x
+    const dy = y - gestureRef.current.y
+    if (Math.abs(dx) < SWIPE_THRESHOLD_PX) return
+    if (Math.abs(dx) <= Math.abs(dy)) return
+
+    gestureRef.current.x = x
+    gestureRef.current.y = y
+    takeOver()
+  }
+
+  function trackWheel(event: WheelEvent<HTMLUListElement>) {
+    const gesture = gestureRef.current
+
+    // Vertical scrolling dominates: drop whatever horizontal distance we had.
+    if (Math.abs(event.deltaY) >= Math.abs(event.deltaX)) {
+      gesture.wheelX = 0
+      gesture.wheelY = 0
+      return
+    }
+
+    gesture.wheelX += event.deltaX
+    gesture.wheelY += event.deltaY
+    if (Math.abs(gesture.wheelX) < SWIPE_THRESHOLD_PX) return
+
+    gesture.wheelX = 0
+    gesture.wheelY = 0
+    takeOver()
+  }
+
+  function handlePointerDown(event: PointerEvent<HTMLUListElement>) {
+    if (event.pointerType !== 'mouse') return
+    startGesture(event.clientX, event.clientY)
+  }
+
+  function handlePointerMove(event: PointerEvent<HTMLUListElement>) {
+    if (event.pointerType !== 'mouse' || event.buttons === 0) return
+    trackGesture(event.clientX, event.clientY)
+  }
+
+  function handleTouchStart(event: TouchEvent<HTMLUListElement>) {
+    const touch = event.touches[0]
+    if (!touch) return
+    startGesture(touch.clientX, touch.clientY)
+  }
+
+  function handleTouchMove(event: TouchEvent<HTMLUListElement>) {
+    const touch = event.touches[0]
+    if (!touch) return
+    trackGesture(touch.clientX, touch.clientY)
+  }
+
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+
+    // The margin shrinks the viewport, so a carousel that is mostly scrolled
+    // away counts as out of view before it fully leaves.
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: '-15% 0px -15% 0px', threshold: 0.35 },
+    )
+    observer.observe(root)
+    return () => observer.disconnect()
+  }, [])
+
   // Restarting the timer on every index change also gives a drag or dot jump
   // a full interval before autoplay moves again.
   useEffect(() => {
-    if (paused || count < 2) return
+    if (paused || !inView || count < 2) return
 
     const timer = setTimeout(
       () => scrollToSlide((active + 1) % count),
       AUTOPLAY_MS,
     )
     return () => clearTimeout(timer)
-  }, [active, paused, count, scrollToSlide])
+  }, [active, paused, inView, count, scrollToSlide])
 
   useEffect(() => cancelScroll, [cancelScroll])
 
   if (!openGallery) return null
 
   return (
-    <div className="mt-4 min-w-0">
+    <div ref={rootRef} className="mt-4 min-w-0">
+      <h3 className="max-w-[70ch] whitespace-pre-line px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] text-2xl font-semibold sm:text-3xl md:text-4xl lg:text-5xl">
+        {galleries[0].title.replace('. ', '.\n')}
+      </h3>
       {galleries.length > 1 ? (
-        <div className="flex flex-wrap gap-2">
-          {galleries.map((gallery, index) => {
-            const isOpen = index === openIndex
+        <div className="mt-5 px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]">
+          <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-gray-100 p-1.5 dark:bg-gray-900">
+            {galleries.map((gallery, index) => {
+              const isOpen = index === openIndex
 
-            return (
-              <button
-                key={gallery.title}
-                type="button"
-                onClick={() => selectGallery(index)}
-                aria-expanded={isOpen}
-                className={cn(
-                  'inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors cursor-pointer',
-                  isOpen
-                    ? 'border-primary/50 bg-accent text-accent-foreground'
-                    : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
-                )}
-              >
-                {gallery.title}
-              </button>
-            )
-          })}
+              return (
+                <button
+                  key={gallery.title}
+                  type="button"
+                  onClick={() => selectGallery(index)}
+                  aria-expanded={isOpen}
+                  className={cn(
+                    'rounded-full px-5 py-2.5 text-sm font-medium transition-colors cursor-pointer',
+                    isOpen
+                      ? 'bg-foreground text-background'
+                      : 'text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  {gallery.navLabel ?? gallery.title.split('.')[0]}
+                </button>
+              )
+            })}
+          </div>
         </div>
       ) : null}
 
@@ -168,32 +264,35 @@ export function ScreenshotCarousel({
         key={openGallery.title}
         ref={trackRef}
         onScroll={handleScroll}
-        onWheel={cancelScroll}
-        onPointerDown={cancelScroll}
-        onTouchStart={cancelScroll}
-        aria-label={`${openGallery.title} screenshots`}
-        className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-[5%] pb-1 list-none m-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        onWheel={trackWheel}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        aria-label={`${openGallery.title.split('.')[0]} screenshots`}
+        className="mt-4 flex snap-x snap-mandatory gap-6 overflow-x-auto px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] pb-1 list-none m-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {screenshots.map((screenshot, index) => (
           <li
             key={screenshot.src}
-            className="shrink-0 basis-full snap-center min-w-0"
+            className="shrink-0 basis-full max-w-[1232px] snap-center min-w-0"
           >
-            <figure className="m-0">
+            <figure className="relative m-0 aspect-[5/4] overflow-hidden rounded-2xl bg-gray-100 p-6 sm:aspect-[16/9] sm:p-8 lg:p-10 dark:bg-gray-900">
+              <figcaption className="relative z-10 max-w-[26ch] text-xl leading-snug font-semibold text-balance sm:text-2xl lg:text-3xl">
+                {screenshot.caption}
+              </figcaption>
               <img
                 src={imageVariant(screenshot.src, 1280)}
                 srcSet={`${imageVariant(screenshot.src, 640)} 640w, ${imageVariant(screenshot.src, 1280)} 1280w`}
-                sizes="(min-width: 1024px) 900px, 90vw"
+                sizes="(min-width: 1280px) 1010px, 82vw"
                 alt=""
+                draggable={false}
                 loading={index === active ? 'eager' : 'lazy'}
                 decoding="async"
                 width={1488}
                 height={840}
-                className="block w-full aspect-[16/9] rounded-2xl object-cover"
+                className="absolute -right-[8%] -bottom-[8%] w-[88%] rounded-xl object-cover sm:w-[82%] sm:-bottom-[14%]"
               />
-              <figcaption className="mt-3 mb-1 px-1 text-sm text-muted-foreground">
-                {screenshot.caption}
-              </figcaption>
             </figure>
           </li>
         ))}
@@ -201,18 +300,18 @@ export function ScreenshotCarousel({
 
       {count > 1 ? (
         <div className="mt-5 flex items-center justify-center gap-3">
-          <div className="flex h-14 items-center gap-2 rounded-full bg-background px-6 shadow-sm ring-1 ring-black/5 dark:bg-muted dark:shadow-none dark:ring-white/10">
+          <div className="flex h-14 items-center gap-2 rounded-full bg-gray-100 px-6 dark:bg-gray-900">
             {screenshots.map((screenshot, index) => (
               <button
                 key={screenshot.src}
                 type="button"
-                onClick={() => scrollToSlide(index)}
+                onClick={() => jumpToSlide(index)}
                 aria-label={`Go to screenshot ${index + 1} of ${count}`}
                 aria-current={index === active}
                 className={cn(
                   'rounded-full transition-all duration-300 cursor-pointer',
                   index === active
-                    ? 'h-2 w-9 bg-foreground/50'
+                    ? 'h-2 w-9 bg-foreground'
                     : 'size-2 bg-foreground/20 hover:bg-foreground/40',
                 )}
               />
@@ -223,7 +322,7 @@ export function ScreenshotCarousel({
             onClick={() => setPaused((current) => !current)}
             aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
             aria-pressed={paused}
-            className="size-14 grid place-items-center rounded-full bg-background shadow-sm ring-1 ring-black/5 hover:bg-accent hover:text-accent-foreground transition-colors cursor-pointer dark:bg-muted dark:shadow-none dark:ring-white/10"
+            className="size-14 grid place-items-center rounded-full bg-gray-100 hover:bg-gray-200 hover:text-accent-foreground transition-colors cursor-pointer dark:bg-gray-900 dark:hover:bg-gray-800"
           >
             {paused ? (
               <Play

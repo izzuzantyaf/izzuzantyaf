@@ -90,24 +90,24 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
           'Works on INAPROC (https://katalog.inaproc.id), LKPP\'s national e-procurement platform, inside a Turborepo monorepo of 13 Next.js apps and 11 shared packages on a federated GraphQL layer with schema-driven codegen, and shipped PPK punishment validation at checkout, mandatory curation revision with its change history, and the "Pencarian Pintar" AI search, where queries are matched by embedding similarity and results are ranked against the buyer\'s own region. Bootstrapped unit testing for the buyer checkout scope with Vitest and Testing Library (~450 cases across 80 files) plus a Playwright happy-flow recorder, and keeps codegen, typecheck and lint clean one PR per ticket.',
         galleries: [
           {
-            title: 'INAPROC Katalog Elektronik',
+            title: "INAPROC. Indonesia's national procurement platform.",
             description:
               'National e-procurement catalogue (https://katalog.inaproc.id) where buyers search certified products and sellers submit curation changes.',
             screenshots: [
               {
                 src: '/images/experience/inaproc/inaproc-pencarian-pintar.webp',
                 caption:
-                  'Buyer catalogue home with the "Pencarian Pintar" AI search toggle.',
+                  'Catalogue home. AI search toggle over a product rail.',
               },
               {
                 src: '/images/experience/inaproc/inaproc-smart-search-results.webp',
                 caption:
-                  "Results matched by embedding similarity, with recommendations ranked against the buyer's own region.",
+                  'Search results. Filter sidebar, ranked cards, active chips.',
               },
               {
                 src: '/images/experience/inaproc/inaproc-curation-history.webp',
                 caption:
-                  'Curation change history in the admin portal, with old and new values per event.',
+                  'Curation history. Date grouped log with old to new rows.',
               },
             ],
           },
@@ -138,69 +138,65 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
           'Turned repeated ad-hoc content requests into a self-service workflow with the marketing team. Improved and maintained https://synapsis.id to LCP under 2.5s and CLS under 0.1, added multi-language routing, and built the Strapi plugins the marketing team relies on: live preview before publish, a Tiptap rich text editor, and CSV/Excel export. Migrated the entire TOS codebase from SWR to TanStack Query and moved the website to a feature-oriented architecture, working with AI agents, repository rules and MCPs for 30% to 50% faster deliveries without trading away code quality.',
         galleries: [
           {
-            title: 'Synapsis Website',
+            title: 'Synapsis website.',
             description:
               'Company website (https://synapsis.id) with Strapi-driven campaigns, insight reports and lead capture forms.',
             screenshots: [
               {
                 src: '/images/experience/website/synapsis-home-hero-iot.webp',
-                caption:
-                  'Home hero for the integrated IoT and AI platform, with language switcher.',
+                caption: 'Home hero. Media background with language switcher.',
               },
               {
                 src: '/images/experience/website/synapsis-report-chapter.webp',
-                caption:
-                  'Gated report page with the e-book download call to action.',
+                caption: 'Campaign hero. Full bleed media with download CTA.',
               },
               {
                 src: '/images/experience/website/synapsis-use-cases.webp',
-                caption: 'Use case section grouping the platform by role.',
+                caption: 'Use cases. Edge to edge persona card slider.',
               },
               {
                 src: '/images/experience/website/synapsis-iot-solutions.webp',
-                caption:
-                  'Industry tabs for IoT solutions and AI PPE detection.',
+                caption: 'Solutions. Pill tabs with arrow paging.',
               },
               {
                 src: '/images/experience/website/synapsis-report-landing.webp',
-                caption: 'Gated report landing page with download.',
+                caption: 'Video lightbox. Dimmed overlay with embedded player.',
               },
               {
                 src: '/images/experience/website/synapsis-integration.webp',
-                caption: 'Integration section with API and AI module cards.',
+                caption: 'Integrations. Split media cards alternating sides.',
               },
               {
                 src: '/images/experience/website/synapsis-nearon-features.webp',
-                caption: 'IoT dashboard feature carousel.',
+                caption: 'Feature slider. Gradient panel with dot pagination.',
               },
               {
                 src: '/images/experience/website/synapsis-insight-reports.webp',
-                caption: 'Insight report listing.',
+                caption: 'Reports. Cover art cards with download buttons.',
               },
               {
                 src: '/images/experience/website/synapsis-video-insight.webp',
-                caption: 'Video insight and media coverage cards.',
+                caption: 'Video insight. Card rail with play badges.',
               },
               {
                 src: '/images/experience/website/synapsis-mining-page.webp',
-                caption: 'Campaign landing page for mining.',
+                caption: 'Report page. Anchor nav with testimonial grid.',
               },
               {
                 src: '/images/experience/website/synapsis-report-testimonials.webp',
-                caption: 'Operations leader testimonials as social proof.',
+                caption: 'Report hero. Split layout with 3D cover.',
               },
               {
                 src: '/images/experience/website/synapsis-report-form.webp',
-                caption: 'Lead capture form for the report download.',
+                caption: 'Chapter section. Checklist rows with page preview.',
               },
               {
                 src: '/images/experience/website/synapsis-smart-iot-dashboard.webp',
-                caption: 'Video modal for the smart IoT dashboard.',
+                caption: 'Lead form. Two column fields with selects.',
               },
               {
                 src: '/images/experience/website/synapsis-predictive-intelligence.webp',
-                caption:
-                  'Predictive intelligence section with the live dashboard.',
+                caption: 'AI section. Gradient headline over product shot.',
               },
             ],
           },
@@ -214,103 +210,96 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
           'Built the Tyre Operating System (TOS) and Enterprise Asset Registry (EAR) web apps to 100% of their specification requirement and Figma design, working daily in Scrum with system analysts, backend engineers, designers and PMs. Delivered the TOS modules end to end, from tyre change, pressure check, tread depth and daily activity to master data and the ECharts reporting suite, along with permission-aware menus, actions and cost fields. Cut PDF render time by 80%, built the reusable Select, SectionTitle, TableActionButton and status-switch modal components, and introduced the feature-oriented architecture both apps still follow.',
         galleries: [
           {
-            title: 'Tyre Operating System (TOS)',
+            title: 'Madhani One. Mining operation platform.',
+            navLabel: 'Tyre Operating System',
             description:
               'Tyre management for mining fleets: condition monitoring, data entry, and reporting.',
             screenshots: [
               {
                 src: '/images/experience/tos/tos-dashboard.webp',
-                caption:
-                  'Dashboard with tyre consumption and scrap performance charts.',
+                caption: 'Dashboard. Chart cards with filters and export.',
               },
               {
                 src: '/images/experience/tos/tos-daily-activity.webp',
-                caption: 'Daily activity board of pending and scheduled jobs.',
+                caption: 'Daily activity. Card grid of tables with actions.',
               },
               {
                 src: '/images/experience/tos/tos-pressure-recommendation.webp',
-                caption:
-                  'Pressure recommendation matrix per load and inflation range.',
+                caption: 'Pressure table. Matrix with a highlighted column.',
               },
               {
                 src: '/images/experience/tos/tos-tyre-change-configuration.webp',
-                caption: 'Tyre change configuration table with serial numbers.',
+                caption: 'Tyre change. Axle diagram beside a selectable table.',
               },
               {
                 src: '/images/experience/tos/tos-tyre-card.webp',
-                caption:
-                  'Tyre card report preview with unit and position filters.',
+                caption: 'Tyre card. Unit search over an embedded PDF.',
               },
               {
                 src: '/images/experience/tos/tos-unit-model-setup.webp',
-                caption:
-                  'Unit model setup, mapping axle positions and load percentages.',
+                caption: 'Model unit. Percentage inputs beside a live diagram.',
               },
               {
                 src: '/images/experience/tos/tos-tyre-change.webp',
-                caption:
-                  'Tyre change form with a drag and drop axle position diagram.',
+                caption: 'Tyre change. Hover card with tyre history.',
               },
               {
                 src: '/images/experience/tos/tos-pressure-check.webp',
-                caption:
-                  'Pressure check form flagging under and over pressure tyres.',
+                caption: 'Pressure check. Master detail with inline inputs.',
               },
               {
                 src: '/images/experience/tos/tos-tread-depth-check.webp',
-                caption:
-                  'Tread depth check list with readings per tyre position.',
+                caption: 'Tread depth. Expandable rows with readings.',
               },
               {
                 src: '/images/experience/tos/tos-tyre-damage-report.webp',
-                caption:
-                  'Tyre damage report with drag and drop photo evidence uploads.',
+                caption: 'Damage report. Upload grid with caption counters.',
               },
               {
                 src: '/images/experience/tos/tos-tyre-performance-report.webp',
-                caption: 'Generated tyre performance report preview.',
+                caption: 'Performance report. PDF modal with zoom and paging.',
               },
               {
                 src: '/images/experience/tos/tos-inventory-report.webp',
-                caption: 'Tyre inventory report ready to export.',
+                caption: 'Inventory report. Tabs and filters above a PDF.',
               },
               {
                 src: '/images/experience/tos/tos-budget-forecasting.webp',
-                caption: 'Versioned budget forecasting list.',
+                caption:
+                  'Budget forecast. Expandable version rows with actions.',
               },
             ],
           },
           {
             title: 'Enterprise Asset Registry (EAR)',
+            navLabel: 'Enterprise Asset Registry',
             description:
               'Asset registry for incoming, in use, transferred, and disposed company assets.',
             screenshots: [
               {
                 src: '/images/experience/ear/ear-asset-movement-history.webp',
-                caption: 'Asset movement history timeline.',
+                caption: 'Movement history. Key value grid of old and new.',
               },
               {
                 src: '/images/experience/ear/ear-incoming-asset.webp',
-                caption:
-                  'Incoming asset form with supporting document and handover fields.',
+                caption: 'Incoming asset. Sectioned form with an upload zone.',
               },
               {
                 src: '/images/experience/ear/ear-asset-detail.webp',
-                caption:
-                  'Registered asset detail with general information and QR preview.',
+                caption: 'Asset detail. Two column grid in a collapsible card.',
               },
               {
                 src: '/images/experience/ear/ear-table-settings.webp',
-                caption: 'Table settings for choosing which columns to show.',
+                caption:
+                  'Table settings. Modal with searchable column toggles.',
               },
               {
                 src: '/images/experience/ear/ear-asset-card.webp',
-                caption: 'Asset card PDF with QR code.',
+                caption: 'Asset card. Preview modal with QR and download.',
               },
               {
                 src: '/images/experience/ear/ear-asset-list.webp',
-                caption:
-                  'Minor and major asset list with search and pagination.',
+                caption: 'Asset list. Sortable table with column settings.',
               },
             ],
           },
@@ -368,7 +357,7 @@ function ProfessionalExperiences() {
         id="experience"
         className="scroll-m-20 text-4xl sm:text-5xl lg:text-6xl font-semibold mb-10 scroll-mt-24"
       >
-        Professional Experiences
+        Professional Experiences.
       </h2>
       <div className="flex flex-col gap-14">
         {PROFESSIONAL_EXPERIENCES.map((exp) =>
@@ -418,14 +407,15 @@ function ProfessionalExperiences() {
                 {renderTextWithLinks(role.summary)}
               </div>
               {role.galleries?.length ? (
-                <div className="min-h-40 md:col-span-2 rounded-xl bg-gray-100 p-6 dark:bg-gray-900">
-                  <h3 className="text-2xl lg:text-3xl font-semibold">
-                    Showcases
-                  </h3>
-                  <ScreenshotCarousel
-                    galleries={role.galleries}
-                    showDescription={false}
-                  />
+                <div className="min-h-40 md:col-span-2">
+                  {/* Full bleed: the carousel owns the viewport edge, not the
+                      section container. */}
+                  <div className="relative left-1/2 w-screen -translate-x-1/2">
+                    <ScreenshotCarousel
+                      galleries={role.galleries}
+                      showDescription={false}
+                    />
+                  </div>
                 </div>
               ) : null}
             </div>

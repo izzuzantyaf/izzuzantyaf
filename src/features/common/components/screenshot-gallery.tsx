@@ -15,6 +15,8 @@ export interface Screenshot {
 
 export interface ScreenshotSet {
   title: string
+  // Short label for the switcher; falls back to the first sentence of title.
+  navLabel?: string
   description: string
   screenshots: Screenshot[]
 }

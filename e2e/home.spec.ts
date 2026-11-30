@@ -10,8 +10,9 @@ test('home page renders, hydrates and stays error free', async ({ page }) => {
   const response = await page.goto('/')
   expect(response?.status()).toBe(200)
 
+  // Case-insensitive: the copy is sentence case, this only guards the SSR heading.
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
-    'ship once',
+    /ship once/i,
   )
 
   // Only works once React has hydrated the server markup.

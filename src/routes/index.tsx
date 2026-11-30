@@ -167,16 +167,8 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
                 caption: 'Integrations. Split media cards alternating sides.',
               },
               {
-                src: '/images/experience/website/synapsis-nearon-features.webp',
-                caption: 'Feature slider. Gradient panel with dot pagination.',
-              },
-              {
                 src: '/images/experience/website/synapsis-insight-reports.webp',
                 caption: 'Reports. Cover art cards with download buttons.',
-              },
-              {
-                src: '/images/experience/website/synapsis-video-insight.webp',
-                caption: 'Video insight. Card rail with play badges.',
               },
               {
                 src: '/images/experience/website/synapsis-mining-page.webp',
@@ -235,7 +227,7 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
               },
               {
                 src: '/images/experience/tos/tos-tyre-card.webp',
-                caption: 'Inventory report. Tabs and filters above a PDF.',
+                caption: 'Inventory report. Dynamic PDF, filters, and export.',
               },
               {
                 src: '/images/experience/tos/tos-unit-model-setup.webp',
@@ -257,14 +249,6 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
               {
                 src: '/images/experience/tos/tos-tyre-damage-report.webp',
                 caption: 'Damage report. Upload grid with caption counters.',
-              },
-              {
-                src: '/images/experience/tos/tos-tyre-performance-report.webp',
-                caption: 'Tyre card. Dynamic PDF rendering with filters.',
-              },
-              {
-                src: '/images/experience/tos/tos-inventory-report.webp',
-                caption: 'Performance report. PDF modal with zoom and paging.',
               },
               {
                 src: '/images/experience/tos/tos-budget-forecasting.webp',

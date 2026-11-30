@@ -241,7 +241,7 @@ export function ScreenshotCarousel({
 
   return (
     <div ref={rootRef} className="mt-4 min-w-0">
-      <h3 className="max-w-[70ch] whitespace-pre-line px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] text-2xl font-semibold sm:text-3xl md:text-4xl lg:text-5xl">
+      <h3 className="max-w-[70ch] whitespace-pre-line px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] text-3xl font-semibold sm:text-4xl md:text-4xl lg:text-5xl">
         {galleries[0].title.replace('. ', '.\n')}
       </h3>
       {galleries.length > 1 ? (
@@ -295,8 +295,8 @@ export function ScreenshotCarousel({
             key={screenshot.src}
             className="shrink-0 basis-full max-w-[1232px] snap-center min-w-0"
           >
-            <figure className="relative m-0 aspect-[5/4] overflow-hidden rounded-2xl bg-neutral-100 p-6 sm:aspect-[16/9] sm:p-8 lg:p-10 dark:bg-neutral-900">
-              <figcaption className="relative z-10 max-w-[26ch] text-xl leading-snug font-semibold text-balance sm:text-2xl lg:text-3xl">
+            <figure className="relative m-0 min-h-[360px] overflow-hidden rounded-2xl bg-neutral-100 p-6 sm:aspect-[16/9] sm:min-h-0 sm:p-8 lg:p-10 dark:bg-neutral-900">
+              <figcaption className="relative z-10 max-w-[26ch] text-2xl leading-snug font-semibold text-balance lg:text-3xl">
                 {screenshot.caption}
               </figcaption>
               <img

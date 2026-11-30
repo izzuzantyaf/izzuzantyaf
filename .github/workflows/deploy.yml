@@ -12,6 +12,8 @@ on:
       - "tsconfig.json"
       - "tsr.config.json"
       - "vite.config.ts"
+      - "playwright.config.ts"
+      - "e2e/**"
       - "wrangler.jsonc"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:

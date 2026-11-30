@@ -10,6 +10,7 @@ const ROOT = resolve(import.meta.dir, '..')
 const TARGETS: Record<string, number[]> = {
   'public/images/experience': [640, 1280],
   'public/images/companies': [96],
+  'public/images/brand': [640, 1280],
 }
 
 // Screenshots are exported with a drop shadow baked into their transparent

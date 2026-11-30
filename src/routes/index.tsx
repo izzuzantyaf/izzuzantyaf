@@ -416,25 +416,43 @@ function ProfessionalExperiences() {
   )
 }
 
+const FOOTER_IMAGE = '/images/brand/golden-athens-acropolis.webp'
+
 function Footer() {
   return (
-    <footer className="border-t border-neutral-100 dark:border-neutral-900/50 mt-20 sm:mt-32 pb-16 pt-10 px-6">
-      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div className="flex items-center gap-3">
-          <div className="font-extrabold text-sm bg-muted rounded-sm select-none size-8 flex items-center justify-center">
-            IF
+    <footer className="mt-20 sm:mt-32">
+      <div className="border-t border-neutral-100 dark:border-neutral-900/50 pb-10 pt-10 px-6">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-3">
+            <div className="font-extrabold text-sm bg-muted rounded-sm select-none size-8 flex items-center justify-center">
+              IF
+            </div>
+            <span className="text-sm text-muted-foreground">
+              Made by{' '}
+              <span className="font-semibold text-foreground">
+                Izzu Z. Fawwas
+              </span>
+            </span>
           </div>
           <span className="text-sm text-muted-foreground">
-            Made by{' '}
-            <span className="font-semibold text-foreground">
-              Izzu Z. Fawwas
-            </span>
+            &copy; {new Date().getFullYear()} All rights reserved.
           </span>
         </div>
-        <span className="text-sm text-muted-foreground">
-          &copy; {new Date().getFullYear()} All rights reserved.
-        </span>
       </div>
+      {/* Scenery closes the page: the transparent sky of the Alexandria
+          illustration, or the full sky of the Athens one, sits on the page
+          background. */}
+      <img
+        src={imageVariant(FOOTER_IMAGE, 1280)}
+        srcSet={`${imageVariant(FOOTER_IMAGE, 640)} 640w, ${imageVariant(FOOTER_IMAGE, 1280)} 1280w, ${FOOTER_IMAGE} 1672w`}
+        sizes="100vw"
+        alt="Illustration of golden hour over ancient Athens, with the Acropolis, the theatre and the city below."
+        width={1672}
+        height={941}
+        loading="lazy"
+        decoding="async"
+        className="w-full h-auto select-none"
+      />
     </footer>
   )
 }

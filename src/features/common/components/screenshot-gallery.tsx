@@ -239,7 +239,7 @@ export function ScreenshotGallery({
                     type="button"
                     onClick={() => setActiveIndex(index)}
                     aria-label={`View screenshot: ${screenshot.caption}`}
-                    className="relative block w-full overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800 hover:border-primary/50 transition-colors cursor-zoom-in"
+                    className="relative block w-full overflow-hidden rounded-lg border border-neutral-200 dark:border-neutral-800 hover:border-primary/50 transition-colors cursor-zoom-in"
                   >
                     <img
                       src={imageVariant(screenshot.src, 640)}
@@ -261,7 +261,7 @@ export function ScreenshotGallery({
                   type="button"
                   onClick={() => setActiveIndex(VISIBLE_SCREENSHOTS)}
                   aria-label={`Open focus view of all ${openGallery.screenshots.length} screenshots`}
-                  className="relative block w-full aspect-[16/10] overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800 hover:border-primary/50 transition-colors cursor-zoom-in"
+                  className="relative block w-full aspect-[16/10] overflow-hidden rounded-lg border border-neutral-200 dark:border-neutral-800 hover:border-primary/50 transition-colors cursor-zoom-in"
                 >
                   {nextScreenshot ? (
                     <img

@@ -246,7 +246,7 @@ export function ScreenshotCarousel({
       </h3>
       {galleries.length > 1 ? (
         <div className="mt-5 px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]">
-          <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-gray-100 p-1.5 dark:bg-gray-900">
+          <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-neutral-100 p-1.5 dark:bg-neutral-900">
             {galleries.map((gallery, index) => {
               const isOpen = index === openIndex
 
@@ -295,7 +295,7 @@ export function ScreenshotCarousel({
             key={screenshot.src}
             className="shrink-0 basis-full max-w-[1232px] snap-center min-w-0"
           >
-            <figure className="relative m-0 aspect-[5/4] overflow-hidden rounded-2xl bg-gray-100 p-6 sm:aspect-[16/9] sm:p-8 lg:p-10 dark:bg-gray-900">
+            <figure className="relative m-0 aspect-[5/4] overflow-hidden rounded-2xl bg-neutral-100 p-6 sm:aspect-[16/9] sm:p-8 lg:p-10 dark:bg-neutral-900">
               <figcaption className="relative z-10 max-w-[26ch] text-xl leading-snug font-semibold text-balance sm:text-2xl lg:text-3xl">
                 {screenshot.caption}
               </figcaption>
@@ -318,7 +318,7 @@ export function ScreenshotCarousel({
 
       {count > 1 ? (
         <div className="mt-5 flex items-center justify-center gap-3">
-          <div className="flex h-14 items-center gap-2 rounded-full bg-gray-100 px-6 dark:bg-gray-900">
+          <div className="flex h-14 items-center gap-2 rounded-full bg-neutral-100 px-6 dark:bg-neutral-900">
             {screenshots.map((screenshot, index) => (
               <button
                 key={screenshot.src}
@@ -348,7 +348,7 @@ export function ScreenshotCarousel({
             onClick={() => setPaused((current) => !current)}
             aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
             aria-pressed={paused}
-            className="size-14 grid place-items-center rounded-full bg-gray-100 hover:bg-gray-200 hover:text-accent-foreground transition-colors cursor-pointer dark:bg-gray-900 dark:hover:bg-gray-800"
+            className="size-14 grid place-items-center rounded-full bg-neutral-100 hover:bg-neutral-200 hover:text-accent-foreground transition-colors cursor-pointer dark:bg-neutral-900 dark:hover:bg-neutral-800"
           >
             {paused ? (
               <Play

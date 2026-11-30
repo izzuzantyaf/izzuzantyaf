@@ -403,7 +403,7 @@ function ProfessionalExperiences() {
                   <ArrowUpRight size={14} />
                 </a>
               </div>
-              <div className="min-h-40 rounded-xl bg-gray-100 p-6 leading-relaxed dark:bg-gray-900">
+              <div className="min-h-40 rounded-xl bg-neutral-100 p-6 leading-relaxed dark:bg-neutral-900">
                 <h3 className="text-2xl lg:text-3xl font-semibold mb-3">
                   Summary
                 </h3>
@@ -431,7 +431,7 @@ function ProfessionalExperiences() {
 
 function Footer() {
   return (
-    <footer className="border-t border-gray-100 dark:border-gray-900/50 mt-20 sm:mt-32 pb-16 pt-10 px-6">
+    <footer className="border-t border-neutral-100 dark:border-neutral-900/50 mt-20 sm:mt-32 pb-16 pt-10 px-6">
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-3">
           <div className="font-extrabold text-sm bg-muted rounded-sm select-none size-8 flex items-center justify-center">

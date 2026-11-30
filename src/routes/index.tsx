@@ -97,7 +97,7 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
               {
                 src: '/images/experience/inaproc/inaproc-pencarian-pintar.webp',
                 caption:
-                  'Catalogue home. AI search toggle over a product rail.',
+                  'Catalogue home. Products search with semantic keyword.',
               },
               {
                 src: '/images/experience/inaproc/inaproc-smart-search-results.webp',
@@ -221,7 +221,8 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
               },
               {
                 src: '/images/experience/tos/tos-daily-activity.webp',
-                caption: 'Daily activity. Card grid of tables with actions.',
+                caption:
+                  'Daily activity. Grid of realtime-updated tables with actions.',
               },
               {
                 src: '/images/experience/tos/tos-pressure-recommendation.webp',
@@ -229,15 +230,17 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
               },
               {
                 src: '/images/experience/tos/tos-tyre-change-configuration.webp',
-                caption: 'Tyre change. Axle diagram beside a selectable table.',
+                caption:
+                  'Tyre change. Axle diagram with drag-and-droppable tyres.',
               },
               {
                 src: '/images/experience/tos/tos-tyre-card.webp',
-                caption: 'Tyre card. Unit search over an embedded PDF.',
+                caption: 'Inventory report. Tabs and filters above a PDF.',
               },
               {
                 src: '/images/experience/tos/tos-unit-model-setup.webp',
-                caption: 'Model unit. Percentage inputs beside a live diagram.',
+                caption:
+                  'Model unit. Form inputs, sortable rows, and live axle diagram.',
               },
               {
                 src: '/images/experience/tos/tos-tyre-change.webp',
@@ -249,7 +252,7 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
               },
               {
                 src: '/images/experience/tos/tos-tread-depth-check.webp',
-                caption: 'Tread depth. Expandable rows with readings.',
+                caption: 'Tread depth. Table with expandable rows.',
               },
               {
                 src: '/images/experience/tos/tos-tyre-damage-report.webp',
@@ -257,11 +260,11 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
               },
               {
                 src: '/images/experience/tos/tos-tyre-performance-report.webp',
-                caption: 'Performance report. PDF modal with zoom and paging.',
+                caption: 'Tyre card. Dynamic PDF rendering with filters.',
               },
               {
                 src: '/images/experience/tos/tos-inventory-report.webp',
-                caption: 'Inventory report. Tabs and filters above a PDF.',
+                caption: 'Performance report. PDF modal with zoom and paging.',
               },
               {
                 src: '/images/experience/tos/tos-budget-forecasting.webp',
@@ -291,7 +294,7 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
               {
                 src: '/images/experience/ear/ear-table-settings.webp',
                 caption:
-                  'Table settings. Modal with searchable column toggles.',
+                  'Table settings. Modal with searchable and sortable column toggles.',
               },
               {
                 src: '/images/experience/ear/ear-asset-card.webp',

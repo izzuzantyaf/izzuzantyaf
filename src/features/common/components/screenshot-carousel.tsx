@@ -32,6 +32,7 @@ export function ScreenshotCarousel({
   // Autoplay only runs while the carousel is actually on screen.
   const [inView, setInView] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
+  const progressRef = useRef<HTMLSpanElement>(null)
   const trackRef = useRef<HTMLUListElement>(null)
   const frameRef = useRef<number | null>(null)
   const gestureRef = useRef({ x: 0, y: 0, wheelX: 0, wheelY: 0 })
@@ -217,6 +218,23 @@ export function ScreenshotCarousel({
     return () => clearTimeout(timer)
   }, [active, paused, inView, count, scrollToSlide])
 
+  // The active dot doubles as a progress track: it fills over the same interval
+  // the autoplay timer runs, and restarts whenever that timer restarts.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new slide needs a fresh fill.
+  useEffect(() => {
+    const bar = progressRef.current
+    if (bar) bar.style.transform = 'scaleX(0)'
+    if (paused || !inView || count < 2) return
+
+    const startedAt = performance.now()
+    let frame = requestAnimationFrame(function tick(now) {
+      const ratio = Math.min((now - startedAt) / AUTOPLAY_MS, 1)
+      if (bar) bar.style.transform = `scaleX(${ratio})`
+      if (ratio < 1) frame = requestAnimationFrame(tick)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [active, paused, inView, count])
+
   useEffect(() => cancelScroll, [cancelScroll])
 
   if (!openGallery) return null
@@ -311,10 +329,18 @@ export function ScreenshotCarousel({
                 className={cn(
                   'rounded-full transition-all duration-300 cursor-pointer',
                   index === active
-                    ? 'h-2 w-9 bg-foreground'
+                    ? 'relative h-2 w-9 overflow-hidden bg-foreground/20'
                     : 'size-2 bg-foreground/20 hover:bg-foreground/40',
                 )}
-              />
+              >
+                {index === active ? (
+                  <span
+                    ref={progressRef}
+                    className="absolute inset-0 origin-left rounded-full bg-foreground"
+                    style={{ transform: 'scaleX(0)' }}
+                  />
+                ) : null}
+              </button>
             ))}
           </div>
           <button

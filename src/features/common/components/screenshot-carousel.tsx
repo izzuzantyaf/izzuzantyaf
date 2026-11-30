@@ -18,6 +18,17 @@ const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 // has travelled far enough, so vertical page scrolling never stops the slideshow.
 const SWIPE_THRESHOLD_PX = 32
 
+// Slides alternate their composition (1,2,3,2,1,2,3,...) so the row does not
+// read as the same card repeated. Caption moves left -> center -> right ->
+// center, the image mirrors it on the opposite side.
+const VARIANT_PATTERN = [0, 1, 2, 1]
+const CAPTION_ALIGNMENT = [
+  'text-left',
+  'mx-auto text-center',
+  'ml-auto text-right',
+]
+const IMAGE_ANCHOR = ['-right-[8%]', 'left-1/2 -translate-x-1/2', '-left-[8%]']
+
 function easeInOutCubic(progress: number) {
   return progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2
 }
@@ -290,30 +301,42 @@ export function ScreenshotCarousel({
         aria-label={`${openGallery.title.split('.')[0]} screenshots`}
         className="mt-4 flex snap-x snap-mandatory gap-6 overflow-x-auto px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] pb-1 list-none m-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {screenshots.map((screenshot, index) => (
-          <li
-            key={screenshot.src}
-            className="shrink-0 basis-full max-w-[1232px] snap-center min-w-0"
-          >
-            <figure className="relative m-0 min-h-[360px] overflow-hidden rounded-2xl bg-neutral-100 p-6 sm:aspect-[16/9] sm:min-h-0 sm:p-8 lg:p-10 dark:bg-neutral-900">
-              <figcaption className="relative z-10 max-w-[26ch] text-2xl leading-snug font-semibold text-balance lg:text-3xl">
-                {screenshot.caption}
-              </figcaption>
-              <img
-                src={imageVariant(screenshot.src, 1280)}
-                srcSet={`${imageVariant(screenshot.src, 640)} 640w, ${imageVariant(screenshot.src, 1280)} 1280w`}
-                sizes="(min-width: 1280px) 1010px, 82vw"
-                alt=""
-                draggable={false}
-                loading={index === active ? 'eager' : 'lazy'}
-                decoding="async"
-                width={1488}
-                height={840}
-                className="absolute -right-[8%] -bottom-[8%] w-[88%] rounded-xl object-cover sm:w-[82%] sm:-bottom-[14%]"
-              />
-            </figure>
-          </li>
-        ))}
+        {screenshots.map((screenshot, index) => {
+          const variant = VARIANT_PATTERN[index % VARIANT_PATTERN.length]
+
+          return (
+            <li
+              key={screenshot.src}
+              className="shrink-0 basis-full max-w-[1232px] snap-center min-w-0"
+            >
+              <figure className="relative m-0 min-h-[360px] overflow-hidden rounded-2xl bg-neutral-100 p-6 sm:aspect-[16/9] sm:min-h-0 sm:p-8 lg:p-10 dark:bg-neutral-900">
+                <figcaption
+                  className={cn(
+                    'relative z-10 max-w-[26ch] text-2xl leading-snug font-semibold text-balance lg:text-3xl',
+                    CAPTION_ALIGNMENT[variant],
+                  )}
+                >
+                  {screenshot.caption}
+                </figcaption>
+                <img
+                  src={imageVariant(screenshot.src, 1280)}
+                  srcSet={`${imageVariant(screenshot.src, 640)} 640w, ${imageVariant(screenshot.src, 1280)} 1280w`}
+                  sizes="(min-width: 1280px) 1010px, 82vw"
+                  alt=""
+                  draggable={false}
+                  loading={index === active ? 'eager' : 'lazy'}
+                  decoding="async"
+                  width={1488}
+                  height={840}
+                  className={cn(
+                    'absolute -bottom-[8%] w-[88%] rounded-xl object-cover sm:w-[82%] sm:-bottom-[14%]',
+                    IMAGE_ANCHOR[variant],
+                  )}
+                />
+              </figure>
+            </li>
+          )
+        })}
       </ul>
 
       {count > 1 ? (

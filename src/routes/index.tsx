@@ -580,14 +580,16 @@ function HomePage() {
               <span className="font-normal">Learner.</span>{' '}
               <span className="font-normal">Engineer.</span>
             </h1>
-
-            {/* The illustration sits directly behind this copy, so the
-                contrast comes from the text color alone. */}
-            <p className="text-lg sm:text-xl text-foreground/80 max-w-[52ch] mx-auto leading-relaxed">
-              I build and maintain the frontends behind mining fleets, national
-              procurement and asset registries - typed, tested, and shipped
-              without breaking the people who use them daily.
-            </p>
+            {/* The illustration sits directly behind this copy, so a scrim
+                sized to the paragraph carries the contrast the backdrop
+                cannot. */}
+            <div className="rounded-2xl bg-background/40 backdrop-blur-[2px] px-6 py-4">
+              <p className="text-lg sm:text-xl text-foreground/80 max-w-[52ch] mx-auto leading-relaxed">
+                I build and maintain the frontends behind mining fleets,
+                national procurement and asset registries - typed, tested, and
+                shipped without breaking the people who use them daily.
+              </p>
+            </div>
 
             <div className="flex flex-wrap items-center justify-center gap-3 mt-10">
               <a

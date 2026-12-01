@@ -538,15 +538,10 @@ function HomePage() {
       <main>
         <section className="p-6 mt-8 sm:mt-10 lg:mt-14 max-w-7xl mx-auto">
           <div className="flex flex-col items-center text-center">
-            <p className="text-xs sm:text-sm font-medium tracking-[0.12em] sm:tracking-[0.2em] uppercase text-muted-foreground mb-5">
-              Izzu Z. Fawwas · Software Engineer
-            </p>
-
-            <h1 className="scroll-m-20 text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-extralight leading-[1.05] tracking-tight mb-6">
-              Measure twice.{' '}
-              <span className="font-extrabold whitespace-nowrap">
-                Ship once.
-              </span>
+            <h1 className="scroll-m-20 text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-extralight leading-[1.05] tracking-tight mb-6">
+              <span className="font-extrabold">Izzu.</span>{' '}
+              <span className="font-normal">Learner.</span>{' '}
+              <span className="font-normal">Engineer.</span>
             </h1>
 
             <p className="text-lg sm:text-xl text-muted-foreground max-w-[52ch] mx-auto leading-relaxed">

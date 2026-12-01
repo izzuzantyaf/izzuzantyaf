@@ -416,8 +416,31 @@ function ProfessionalExperiences() {
   )
 }
 
-const FOOTER_IMAGE = '/images/brand/alexandria-golden-harbor.webp'
-const FOOTER_IMAGE_DARK = '/images/brand/moonlit-alexandria-harbor.webp'
+const SCENERY_LIGHT = '/images/brand/alexandria-golden-harbor.webp'
+const SCENERY_DARK = '/images/brand/moonlit-alexandria-harbor.webp'
+
+interface SceneImageProps {
+  src: string
+  alt: string
+  className: string
+  eager?: boolean
+}
+
+function SceneImage({ src, alt, className, eager }: SceneImageProps) {
+  return (
+    <img
+      src={imageVariant(src, 1280)}
+      srcSet={`${imageVariant(src, 640)} 640w, ${imageVariant(src, 1280)} 1280w, ${src} 1672w`}
+      sizes="100vw"
+      alt={alt}
+      width={1672}
+      height={941}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      className={className}
+    />
+  )
+}
 
 function Footer() {
   return (
@@ -442,26 +465,14 @@ function Footer() {
       </div>
       {/* Scenery closes the page: the transparent sky of the illustration
           sits on the page background, swapped per theme. */}
-      <img
-        src={imageVariant(FOOTER_IMAGE, 1280)}
-        srcSet={`${imageVariant(FOOTER_IMAGE, 640)} 640w, ${imageVariant(FOOTER_IMAGE, 1280)} 1280w, ${FOOTER_IMAGE} 1672w`}
-        sizes="100vw"
+      <SceneImage
+        src={SCENERY_LIGHT}
         alt="Illustration of golden hour over the harbor of Alexandria, with the lighthouse and ships below."
-        width={1672}
-        height={941}
-        loading="lazy"
-        decoding="async"
         className="w-full h-auto select-none dark:hidden"
       />
-      <img
-        src={imageVariant(FOOTER_IMAGE_DARK, 1280)}
-        srcSet={`${imageVariant(FOOTER_IMAGE_DARK, 640)} 640w, ${imageVariant(FOOTER_IMAGE_DARK, 1280)} 1280w, ${FOOTER_IMAGE_DARK} 1672w`}
-        sizes="100vw"
+      <SceneImage
+        src={SCENERY_DARK}
         alt="Illustration of moonlit night over the harbor of Alexandria, with the Pharos lighthouse and ships below."
-        width={1672}
-        height={941}
-        loading="lazy"
-        decoding="async"
         className="w-full h-auto select-none hidden dark:block"
       />
     </footer>
@@ -547,15 +558,32 @@ function HomePage() {
       </div>
 
       <main>
-        <section className="p-6 mt-8 sm:mt-10 lg:mt-14 max-w-7xl mx-auto">
-          <div className="flex flex-col items-center text-center">
+        <section className="relative isolate overflow-hidden mt-8 sm:mt-10 lg:mt-14">
+          {/* Scenery behind the intro, full bleed and faded into the page at
+              the bottom so the proof points start on the page background. */}
+          <SceneImage
+            src={SCENERY_LIGHT}
+            alt=""
+            eager
+            className="absolute inset-0 -z-10 size-full object-cover object-top select-none dark:hidden"
+          />
+          <SceneImage
+            src={SCENERY_DARK}
+            alt=""
+            eager
+            className="absolute inset-0 -z-10 size-full object-cover object-top select-none hidden dark:block"
+          />
+          <div className="absolute inset-0 -z-10 bg-linear-to-t from-background to-transparent" />
+          <div className="p-6 max-w-7xl mx-auto flex flex-col items-center text-center">
             <h1 className="scroll-m-20 text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-extralight leading-[1.05] tracking-tight mb-6">
               <span className="font-extrabold">Izzu.</span>{' '}
               <span className="font-normal">Learner.</span>{' '}
               <span className="font-normal">Engineer.</span>
             </h1>
 
-            <p className="text-lg sm:text-xl text-muted-foreground max-w-[52ch] mx-auto leading-relaxed">
+            {/* The illustration sits directly behind this copy, so the
+                contrast comes from the text color alone. */}
+            <p className="text-lg sm:text-xl text-foreground/80 max-w-[52ch] mx-auto leading-relaxed">
               I build and maintain the frontends behind mining fleets, national
               procurement and asset registries - typed, tested, and shipped
               without breaking the people who use them daily.
@@ -570,7 +598,7 @@ function HomePage() {
               </a>
               <a
                 href="#experience"
-                className="flex items-center gap-2 px-6 py-3 rounded-full border border-foreground/30 font-medium hover:bg-accent hover:text-accent-foreground transition-colors"
+                className="flex items-center gap-2 px-6 py-3 rounded-full border border-foreground font-medium"
               >
                 See the work
               </a>

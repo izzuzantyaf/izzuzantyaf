@@ -1,4 +1,4 @@
-import { Pause, Play } from 'lucide-react'
+import { ArrowUpRight, Pause, Play } from 'lucide-react'
 import type { PointerEvent, TouchEvent, WheelEvent } from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { cn, imageVariant } from '../toolkits'
@@ -259,17 +259,30 @@ export function ScreenshotCarousel({
 
   return (
     <div ref={rootRef} className="mt-4 min-w-0">
-      <h3 className="max-w-[70ch] whitespace-pre-line px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] text-3xl font-semibold sm:text-4xl md:text-4xl lg:text-5xl">
-        <span
-          className="font-extrabold text-4xl sm:text-5xl lg:text-6xl"
-          style={accent ? { color: accent } : undefined}
-        >
-          {headline}
-        </span>
-        {headlineRest.length > 0 ? (
-          <span className="text-3xl font-normal sm:text-4xl lg:text-5xl">{`\n${headlineRest.join('\n')}`}</span>
+      <div className="flex flex-col gap-4 px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] sm:flex-row sm:items-start sm:justify-between">
+        <h3 className="max-w-[70ch] whitespace-pre-line text-3xl font-semibold sm:text-4xl md:text-4xl lg:text-5xl">
+          <span
+            className="font-extrabold text-4xl sm:text-5xl lg:text-6xl"
+            style={accent ? { color: accent } : undefined}
+          >
+            {headline}
+          </span>
+          {headlineRest.length > 0 ? (
+            <span className="text-3xl font-normal sm:text-4xl lg:text-5xl">{`\n${headlineRest.join('\n')}`}</span>
+          ) : null}
+        </h3>
+        {openGallery.href ? (
+          <a
+            href={openGallery.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-current px-6 py-3 text-base font-medium sm:mt-1 sm:px-7 sm:py-3.5 sm:text-lg"
+          >
+            View site
+            <ArrowUpRight size={18} />
+          </a>
         ) : null}
-      </h3>
+      </div>
       {galleries.length > 1 ? (
         <div className="mt-5 px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]">
           <div className="inline-flex max-w-full items-center gap-1 overflow-x-auto whitespace-nowrap rounded-full bg-neutral-100 p-1.5 dark:bg-neutral-900">

@@ -93,6 +93,7 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
             title: "INAPROC.\nIndonesia's national procurement platform.",
             description:
               'National e-procurement catalogue (https://katalog.inaproc.id) where buyers search certified products and sellers submit curation changes.',
+            href: 'https://katalog.inaproc.id',
             screenshots: [
               {
                 src: '/images/experience/inaproc/inaproc-pencarian-pintar.webp',
@@ -141,6 +142,7 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
             title: 'Synapsis.\nOfficial company website.',
             description:
               'Company website (https://synapsis.id) with Strapi-driven campaigns, insight reports and lead capture forms.',
+            href: 'https://synapsis.id',
             screenshots: [
               {
                 src: '/images/experience/website/synapsis-home-hero-iot.webp',

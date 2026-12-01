@@ -18,6 +18,8 @@ export interface ScreenshotSet {
   // Short label for the switcher; falls back to the first sentence of title.
   navLabel?: string
   description: string
+  // Public site to visit, rendered as the section title's "Visit" link.
+  href?: string
   screenshots: Screenshot[]
 }
 

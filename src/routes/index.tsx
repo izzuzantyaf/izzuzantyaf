@@ -138,7 +138,7 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
           'Built a self-service workflow the marketing team runs on its own, replacing one-off content requests. Improved and maintained https://synapsis.id to LCP under 2.5s and CLS under 0.1, added multi-language routing, and built the Strapi plugins the marketing team relies on: live preview before publish, a Tiptap rich text editor, and CSV/Excel export. Migrated the entire TOS codebase from SWR to TanStack Query and moved the website to a feature-oriented architecture, working with AI agents, repository rules and MCPs for 30% to 50% faster deliveries without trading away code quality.',
         galleries: [
           {
-            title: "synapsis.id\nSynapsis's company website.",
+            title: 'Synapsis.\nOfficial company website.',
             description:
               'Company website (https://synapsis.id) with Strapi-driven campaigns, insight reports and lead capture forms.',
             screenshots: [

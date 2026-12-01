@@ -261,12 +261,14 @@ export function ScreenshotCarousel({
     <div ref={rootRef} className="mt-4 min-w-0">
       <h3 className="max-w-[70ch] whitespace-pre-line px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] text-3xl font-semibold sm:text-4xl md:text-4xl lg:text-5xl">
         <span
-          className="font-extrabold"
+          className="font-extrabold text-4xl sm:text-5xl lg:text-6xl"
           style={accent ? { color: accent } : undefined}
         >
           {headline}
         </span>
-        {headlineRest.length > 0 ? `\n${headlineRest.join('\n')}` : null}
+        {headlineRest.length > 0 ? (
+          <span className="text-3xl font-normal sm:text-4xl lg:text-5xl">{`\n${headlineRest.join('\n')}`}</span>
+        ) : null}
       </h3>
       {galleries.length > 1 ? (
         <div className="mt-5 px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]">
@@ -325,7 +327,7 @@ export function ScreenshotCarousel({
               <figure className="relative m-0 min-h-[360px] overflow-hidden rounded-2xl bg-neutral-100 p-6 sm:aspect-[16/9] sm:min-h-0 sm:p-8 lg:p-10 dark:bg-neutral-900">
                 <figcaption
                   className={cn(
-                    'relative z-10 max-w-[26ch] text-2xl leading-snug font-semibold text-balance lg:text-3xl',
+                    'relative z-10 max-w-[26ch] text-2xl leading-snug font-normal text-balance lg:text-3xl',
                     CAPTION_ALIGNMENT[variant],
                   )}
                 >

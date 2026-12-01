@@ -205,7 +205,7 @@ export function ScreenshotGallery({
 
             return (
               <button
-                key={gallery.title}
+                key={gallery.navLabel ?? gallery.title}
                 type="button"
                 onClick={() => selectGallery(index)}
                 aria-expanded={isOpen}

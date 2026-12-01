@@ -278,7 +278,7 @@ export function ScreenshotCarousel({
 
               return (
                 <button
-                  key={gallery.title}
+                  key={gallery.navLabel ?? gallery.title}
                   type="button"
                   onClick={() => selectGallery(index)}
                   aria-expanded={isOpen}
@@ -305,7 +305,7 @@ export function ScreenshotCarousel({
 
       {/* A wheel, drag or touch means the user took over the glide. */}
       <ul
-        key={openGallery.title}
+        key={openGallery.navLabel ?? openGallery.title}
         ref={trackRef}
         onScroll={handleScroll}
         onWheel={trackWheel}

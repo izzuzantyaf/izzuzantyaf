@@ -416,7 +416,8 @@ function ProfessionalExperiences() {
   )
 }
 
-const FOOTER_IMAGE = '/images/brand/golden-athens-acropolis.webp'
+const FOOTER_IMAGE = '/images/brand/alexandria-golden-harbor.webp'
+const FOOTER_IMAGE_DARK = '/images/brand/moonlit-alexandria-harbor.webp'
 
 function Footer() {
   return (
@@ -439,19 +440,29 @@ function Footer() {
           </span>
         </div>
       </div>
-      {/* Scenery closes the page: the transparent sky of the Alexandria
-          illustration, or the full sky of the Athens one, sits on the page
-          background. */}
+      {/* Scenery closes the page: the transparent sky of the illustration
+          sits on the page background, swapped per theme. */}
       <img
         src={imageVariant(FOOTER_IMAGE, 1280)}
         srcSet={`${imageVariant(FOOTER_IMAGE, 640)} 640w, ${imageVariant(FOOTER_IMAGE, 1280)} 1280w, ${FOOTER_IMAGE} 1672w`}
         sizes="100vw"
-        alt="Illustration of golden hour over ancient Athens, with the Acropolis, the theatre and the city below."
+        alt="Illustration of golden hour over the harbor of Alexandria, with the lighthouse and ships below."
         width={1672}
         height={941}
         loading="lazy"
         decoding="async"
-        className="w-full h-auto select-none"
+        className="w-full h-auto select-none dark:hidden"
+      />
+      <img
+        src={imageVariant(FOOTER_IMAGE_DARK, 1280)}
+        srcSet={`${imageVariant(FOOTER_IMAGE_DARK, 640)} 640w, ${imageVariant(FOOTER_IMAGE_DARK, 1280)} 1280w, ${FOOTER_IMAGE_DARK} 1672w`}
+        sizes="100vw"
+        alt="Illustration of moonlit night over the harbor of Alexandria, with the Pharos lighthouse and ships below."
+        width={1672}
+        height={941}
+        loading="lazy"
+        decoding="async"
+        className="w-full h-auto select-none hidden dark:block"
       />
     </footer>
   )

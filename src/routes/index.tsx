@@ -375,7 +375,7 @@ function ProfessionalExperiences() {
                   <p className="mt-2 text-base sm:text-lg lg:text-xl font-normal">
                     at {exp.company}
                   </p>
-                  <p className="mt-1 text-base text-muted-foreground tabular-nums">
+                  <p className="mt-1 text-base text-foreground/80 tabular-nums">
                     {role.period}
                   </p>
                   <a

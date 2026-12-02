@@ -586,10 +586,10 @@ function HomePage() {
                 sized to the paragraph carries the contrast the backdrop
                 cannot. */}
             <div className="rounded-2xl bg-background/40 backdrop-blur-[2px] px-6 py-4">
-              <p className="text-lg sm:text-xl text-foreground/80 max-w-[52ch] mx-auto leading-relaxed">
-                I build and maintain the frontends behind mining fleets,
-                national procurement and asset registries - typed, tested, and
-                shipped without breaking the people who use them daily.
+              <p className="text-base sm:text-lg md:text-xl text-foreground/80 max-w-[52ch] mx-auto leading-relaxed">
+                I build typed, tested frontends for mining fleets, national
+                procurement and asset registries - and keep them working for the
+                people who use them daily.
               </p>
             </div>
 

@@ -505,7 +505,7 @@ function ThemeToggle() {
     <button
       type="button"
       onClick={cycleTheme}
-      className="border border-white/40 dark:border-white/10 rounded-lg size-12 flex items-center justify-center cursor-pointer hover:bg-accent hover:text-accent-foreground dark:hover:bg-white/5 transition-colors"
+      className="bg-muted/80 rounded-lg size-12 flex items-center justify-center cursor-pointer"
       aria-label={tooltipText}
       title={tooltipText}
     >
@@ -534,7 +534,7 @@ function HomePage() {
         >
           <a
             href="/"
-            className="font-extrabold text-2xl bg-muted/30 rounded-lg select-none size-12 flex items-center justify-center"
+            className="font-extrabold text-2xl bg-muted/80 rounded-lg select-none size-12 flex items-center justify-center"
           >
             IF
           </a>
@@ -548,7 +548,7 @@ function HomePage() {
                   url: window.location.origin,
                 })
               }
-              className="border border-white/40 dark:border-white/10 rounded-lg size-12 flex items-center justify-center cursor-pointer hover:bg-accent hover:text-accent-foreground dark:hover:bg-white/5 transition-colors"
+              className="bg-muted/80 rounded-lg size-12 flex items-center justify-center cursor-pointer"
               aria-label="Share"
               title="Share"
             >

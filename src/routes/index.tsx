@@ -461,7 +461,7 @@ function Footer() {
             </span>
           </div>
           <span className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} All rights reserved.
+            Humanly crafted.
           </span>
         </div>
       </div>
@@ -616,10 +616,7 @@ function HomePage() {
                     {...(link.external
                       ? { target: '_blank', rel: 'noopener noreferrer' }
                       : {})}
-                    className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium"
-                    style={{
-                      border: '1.5px solid',
-                    }}
+                    className="flex items-center gap-2 px-4 py-2 rounded-full border border-foreground text-sm font-medium"
                   >
                     <svg
                       width="16"

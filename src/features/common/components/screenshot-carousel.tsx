@@ -1,6 +1,12 @@
 import { ArrowUpRight, Pause, Play } from 'lucide-react'
 import type { PointerEvent, TouchEvent, WheelEvent } from 'react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import { cn, imageVariant } from '../toolkits'
 import type { ScreenshotSet } from './screenshot-gallery'
 
@@ -50,6 +56,42 @@ export function ScreenshotCarousel({
   const trackRef = useRef<HTMLUListElement>(null)
   const frameRef = useRef<number | null>(null)
   const gestureRef = useRef({ x: 0, y: 0, wheelX: 0, wheelY: 0 })
+  const tabRowRef = useRef<HTMLDivElement>(null)
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
+  // The selected pill is one sliding element, so switching tabs glides instead
+  // of cross-fading two backgrounds.
+  const [indicator, setIndicator] = useState<{
+    left: number
+    top: number
+    width: number
+    height: number
+  } | null>(null)
+
+  const measureIndicator = useCallback(() => {
+    const tab = tabRefs.current[openIndex]
+    if (!tab) return
+    setIndicator({
+      left: tab.offsetLeft,
+      top: tab.offsetTop,
+      width: tab.offsetWidth,
+      height: tab.offsetHeight,
+    })
+  }, [openIndex])
+
+  useLayoutEffect(() => {
+    measureIndicator()
+  }, [measureIndicator])
+
+  // Web fonts and viewport changes move the labels after the first paint.
+  useEffect(() => {
+    const row = tabRowRef.current
+    if (!row) return
+    const observer = new ResizeObserver(measureIndicator)
+    observer.observe(row)
+    const tabs = tabRefs.current.filter(Boolean)
+    for (const tab of tabs) if (tab) observer.observe(tab)
+    return () => observer.disconnect()
+  }, [measureIndicator])
 
   const openGallery = galleries[openIndex] ?? galleries[0]
   const screenshots = openGallery?.screenshots ?? []
@@ -285,21 +327,32 @@ export function ScreenshotCarousel({
       </div>
       {galleries.length > 1 ? (
         <div className="mt-5 px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]">
-          <div className="inline-flex max-w-full items-center gap-1 overflow-x-auto whitespace-nowrap rounded-full bg-neutral-100 p-1.5 dark:bg-neutral-900">
+          <div
+            ref={tabRowRef}
+            className="relative inline-flex max-w-full items-center gap-1 overflow-x-auto whitespace-nowrap rounded-full bg-neutral-100 p-1.5 dark:bg-neutral-900"
+          >
+            {indicator ? (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute rounded-full bg-foreground transition-[left,top,width,height] duration-300 ease-out motion-reduce:transition-none"
+                style={indicator}
+              />
+            ) : null}
             {galleries.map((gallery, index) => {
               const isOpen = index === openIndex
 
               return (
                 <button
                   key={gallery.navLabel ?? gallery.title}
+                  ref={(node) => {
+                    tabRefs.current[index] = node
+                  }}
                   type="button"
                   onClick={() => selectGallery(index)}
                   aria-expanded={isOpen}
                   className={cn(
-                    'shrink-0 rounded-full px-5 py-2.5 text-sm font-medium transition-colors cursor-pointer',
-                    isOpen
-                      ? 'bg-foreground text-background'
-                      : 'text-muted-foreground hover:text-foreground',
+                    'relative shrink-0 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300 ease-out cursor-pointer',
+                    isOpen ? 'text-background' : 'text-foreground',
                   )}
                 >
                   {gallery.navLabel ?? gallery.title.split('\n')[0]}

@@ -8,6 +8,7 @@ import {
   useState,
 } from 'react'
 import { cn, imageVariant } from '../toolkits'
+import { ScreenshotFocus } from './screenshot-focus'
 import type { ScreenshotSet } from './screenshot-gallery'
 
 interface ScreenshotCarouselProps {
@@ -36,6 +37,13 @@ const CAPTION_ALIGNMENT = [
   'ml-auto text-right',
 ]
 const IMAGE_ANCHOR = ['-right-[8%]', 'left-1/2 -translate-x-1/2', '-left-[8%]']
+// Hover nudges the image towards the card center, so the cropped edge is
+// revealed. Anchored variants move diagonally, the centered one vertically.
+const IMAGE_HOVER = [
+  'hover:-translate-x-5 hover:-translate-y-5',
+  'hover:-translate-y-6',
+  'hover:translate-x-5 hover:-translate-y-5',
+]
 
 function easeInOutCubic(progress: number) {
   return progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2
@@ -48,6 +56,7 @@ export function ScreenshotCarousel({
 }: ScreenshotCarouselProps) {
   const [openIndex, setOpenIndex] = useState(0)
   const [active, setActive] = useState(0)
+  const [focusIndex, setFocusIndex] = useState<number | null>(null)
   const [paused, setPaused] = useState(false)
   // Autoplay only runs while the carousel is actually on screen.
   const [inView, setInView] = useState(false)
@@ -399,26 +408,48 @@ export function ScreenshotCarousel({
                 >
                   {screenshot.caption}
                 </figcaption>
-                <img
-                  src={imageVariant(screenshot.src, 1280)}
-                  srcSet={`${imageVariant(screenshot.src, 640)} 640w, ${imageVariant(screenshot.src, 1280)} 1280w`}
-                  sizes="(min-width: 1280px) 1010px, 82vw"
-                  alt=""
-                  draggable={false}
-                  loading={index === active ? 'eager' : 'lazy'}
-                  decoding="async"
-                  width={1488}
-                  height={840}
+                <button
+                  type="button"
+                  onClick={() => {
+                    jumpToSlide(index)
+                    setFocusIndex(index)
+                  }}
+                  aria-label={`View screenshot: ${screenshot.caption}`}
                   className={cn(
-                    'absolute -bottom-[8%] w-[88%] rounded-xl object-cover sm:w-[82%] sm:-bottom-[14%]',
+                    'absolute -bottom-[8%] w-[88%] cursor-zoom-in sm:w-[82%] sm:-bottom-[14%]',
                     IMAGE_ANCHOR[variant],
+                    IMAGE_HOVER[variant],
+                    'transition-transform duration-500 ease-out motion-reduce:transition-none',
                   )}
-                />
+                >
+                  <img
+                    src={imageVariant(screenshot.src, 1280)}
+                    srcSet={`${imageVariant(screenshot.src, 640)} 640w, ${imageVariant(screenshot.src, 1280)} 1280w`}
+                    sizes="(min-width: 1280px) 1010px, 82vw"
+                    alt=""
+                    draggable={false}
+                    loading={index === active ? 'eager' : 'lazy'}
+                    decoding="async"
+                    width={1488}
+                    height={840}
+                    className="block w-full rounded-xl object-cover"
+                  />
+                </button>
               </figure>
             </li>
           )
         })}
       </ul>
+
+      {focusIndex === null ? null : (
+        <ScreenshotFocus
+          screenshots={screenshots}
+          index={focusIndex}
+          onIndexChange={setFocusIndex}
+          onClose={() => setFocusIndex(null)}
+          showCaption={false}
+        />
+      )}
 
       {count > 1 ? (
         <div className="mt-5 flex items-center justify-center gap-3">

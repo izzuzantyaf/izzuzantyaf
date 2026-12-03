@@ -251,7 +251,7 @@ export function ScreenshotFocus({
         >
           <ChevronLeft size={22} />
         </button>
-        <span className="flex h-12 items-center rounded-full bg-neutral-100 px-5 text-sm text-foreground tabular-nums shadow-lg dark:bg-neutral-900">
+        <span className="flex h-12 items-center whitespace-nowrap rounded-full bg-neutral-100 px-5 text-sm text-foreground tabular-nums shadow-lg dark:bg-neutral-900">
           {index + 1} of {screenshots.length}
         </span>
         <button

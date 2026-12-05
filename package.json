@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "vite dev --port 3000",
     "generate-routes": "tsr generate",
+    "types": "wrangler types",
     "images": "bun run scripts/generate-image-variants.ts",
     "build": "vite build",
     "start": "vite preview",

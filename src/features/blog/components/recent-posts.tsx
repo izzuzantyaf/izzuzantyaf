@@ -1,0 +1,77 @@
+import { useQuery } from '@tanstack/react-query'
+import { recentPostsQueryOptions } from '../services'
+import type { RecentPost } from '../types'
+
+// Fixed UTC so a date-only frontmatter never shifts a day per visitor zone.
+function formatPostDate(value: string) {
+  return new Date(value).toLocaleDateString('en-us', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })
+}
+
+function PostCard({ post }: { post: RecentPost }) {
+  return (
+    <a
+      href={post.url}
+      className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card hover:bg-muted transition-colors"
+    >
+      {post.image ? (
+        <img
+          src={post.image.src}
+          srcSet={post.image.srcSet}
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          alt=""
+          width={post.image.width}
+          height={post.image.height}
+          loading="lazy"
+          decoding="async"
+          className="aspect-video w-full object-cover"
+        />
+      ) : null}
+      <div className="flex flex-col gap-2 p-6">
+        <h3 className="text-xl font-semibold group-hover:text-primary transition-colors">
+          {post.title}
+        </h3>
+        <p className="text-sm text-muted-foreground">
+          <time dateTime={post.pubDate}>{formatPostDate(post.pubDate)}</time>
+        </p>
+        <p className="text-muted-foreground">{post.description}</p>
+      </div>
+    </a>
+  )
+}
+
+export function RecentPosts() {
+  const recentPostsQuery = useQuery(recentPostsQueryOptions())
+  const posts = recentPostsQuery.data
+
+  if (!posts?.length) return null
+
+  return (
+    <section
+      aria-label="Recent posts"
+      className="max-w-7xl mx-auto mt-20 sm:mt-24 px-6"
+    >
+      <h2
+        id="posts"
+        className="scroll-m-20 text-4xl sm:text-5xl lg:text-6xl font-semibold mb-10 scroll-mt-24"
+      >
+        Recent writings.
+      </h2>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {posts.map((post) => (
+          <PostCard key={post.slug} post={post} />
+        ))}
+      </div>
+      <a
+        href="https://blog.izzuzantyaf.com/posts"
+        className="mt-8 inline-block text-primary font-medium hover:underline"
+      >
+        Read all posts
+      </a>
+    </section>
+  )
+}

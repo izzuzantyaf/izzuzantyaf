@@ -1,6 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { ArrowUpRight, Monitor, Moon, Share2, Sun } from 'lucide-react'
 import { type CSSProperties, useRef } from 'react'
+import { RecentPosts } from '../features/blog/components/recent-posts'
+import { recentPostsQueryOptions } from '../features/blog/services'
 import { LiquidGlassFilter } from '../features/common/components/liquid-glass'
 import { ScreenshotCarousel } from '../features/common/components/screenshot-carousel'
 import type { ScreenshotSet } from '../features/common/components/screenshot-gallery'
@@ -14,7 +16,11 @@ const PROOF_POINTS = [
   { figure: '450', label: 'test cases bootstrapped.' },
 ]
 
-export const Route = createFileRoute('/')({ component: HomePage })
+export const Route = createFileRoute('/')({
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData(recentPostsQueryOptions()),
+  component: HomePage,
+})
 
 const SOCIAL_LINKS = [
   {
@@ -652,6 +658,8 @@ function HomePage() {
             ))}
           </dl>
         </section>
+
+        <RecentPosts />
 
         <ProfessionalExperiences />
         <Footer />

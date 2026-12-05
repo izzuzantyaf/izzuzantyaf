@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import viteReact from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
@@ -6,7 +7,14 @@ import { defineConfig } from 'vitest/config'
 // functions are covered by `bun run start` checks, not here.
 const config = defineConfig({
   plugins: [viteReact()],
-  resolve: { tsconfigPaths: true },
+  resolve: {
+    tsconfigPaths: true,
+    alias: {
+      'cloudflare:workers': fileURLToPath(
+        new URL('./src/test/cloudflare-workers.ts', import.meta.url),
+      ),
+    },
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],

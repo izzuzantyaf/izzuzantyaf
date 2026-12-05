@@ -41,6 +41,9 @@ jobs:
       - run: bunx playwright install --with-deps chromium
 
       - run: bun run test:e2e
+        env:
+          # The preview server opens the BLOG service binding remotely.
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
       - run: bun run deploy
         env:

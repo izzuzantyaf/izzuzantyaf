@@ -317,6 +317,45 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
         stack: ['NestJS', 'Next.js', 'Clean Architecture', 'Atomic Design'],
         summary:
           'Built Widya Wicara MediaMaker, a Canva-like web app that generates videos with an AI-generated news anchor (https://mediamaker.widyawicara.com), and Widya Wicara Notulensi, which automates meeting note taking (https://notulensi.id). Developed the NestJS backend and Next.js frontend with Clean Architecture and Atomic Design, integrated existing and external services, and mentored interns while working directly with the VP of Tech.',
+        galleries: [
+          {
+            title: 'Notulensi.\nAutomatic meeting notes.',
+            navLabel: 'Notulensi',
+            description:
+              'Meeting recorder that joins a call, transcribes every speaker with timestamps, and turns the transcript into a summary and outlook.',
+            href: 'https://notulensi.id',
+            screenshots: [
+              {
+                src: '/images/experience/notulensi/notulensi-transcript.webp',
+                caption:
+                  'Meeting detail. Synchronized speaker transcript with timestamps and audio.',
+              },
+            ],
+          },
+          {
+            title: 'MediaMaker.\nAI anchor video studio.',
+            navLabel: 'MediaMaker',
+            description:
+              'Canva-like video editor: pick an AI generated news anchor, arrange scene, image and text layers on a canvas, then render a narrated news video with a synthetic voice.',
+            screenshots: [
+              {
+                src: '/images/experience/mediamaker/mediamaker-editor.webp',
+                caption:
+                  'Editor. Anchor picker, canvas, and multi clip timeline.',
+              },
+              {
+                src: '/images/experience/mediamaker/mediamaker-text-controls.webp',
+                caption:
+                  'Text controls. Font library, style bar, layer context menu.',
+              },
+              {
+                src: '/images/experience/mediamaker/mediamaker-render.webp',
+                caption:
+                  'Render. Result preview with a downloadable render list.',
+              },
+            ],
+          },
+        ],
       },
     ],
   },

@@ -30,6 +30,9 @@ async function trimScreenshot(source: string) {
     .raw()
     .toBuffer({ resolveWithObject: true })
 
+  // No alpha channel means no shadow margin to crop away.
+  if (info.channels < 4) return
+
   let minX = info.width
   let minY = info.height
   let maxX = -1
@@ -49,10 +52,11 @@ async function trimScreenshot(source: string) {
   if (maxX < 0) return
 
   const scale = width / info.width
+  // Fully opaque sources (no shadow margin) round to just past the edge.
   const left = Math.round(minX * scale)
   const top = Math.round(minY * scale)
-  const cropWidth = Math.round((maxX - minX + 1) * scale)
-  const cropHeight = Math.round((maxY - minY + 1) * scale)
+  const cropWidth = Math.min(Math.round((maxX - minX + 1) * scale), width)
+  const cropHeight = Math.min(Math.round((maxY - minY + 1) * scale), height)
 
   // Already trimmed, so re-running the script does nothing.
   if (left === 0 && top === 0 && cropWidth >= width && cropHeight >= height)

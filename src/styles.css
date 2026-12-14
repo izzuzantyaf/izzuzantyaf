@@ -117,7 +117,9 @@ h6 {
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.21 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.424 0.199 265.638);
+  /* Blue-500, not blue-800: as text on the near black page the darker blue
+     only reaches 2.3:1. */
+  --primary: oklch(0.623 0.214 259.815);
   --primary-foreground: oklch(0.97 0.014 254.604);
   --secondary: oklch(0.274 0 0);
   --secondary-foreground: oklch(0.985 0 0);
@@ -154,6 +156,17 @@ h6 {
   html {
     @apply font-sans;
   }
+}
+
+/* Company brand color for a gallery headline. The raw accents swing between
+   2.4:1 and 6.9:1 depending on theme, so each theme mixes them towards the
+   end that carries the 3:1 large text minimum. */
+.brand-accent {
+  color: color-mix(in oklab, var(--brand-accent), black 20%);
+}
+
+.dark .brand-accent {
+  color: color-mix(in oklab, var(--brand-accent), white 20%);
 }
 
 /* Liquid glass surface. Unlayered on purpose: it must beat the Tailwind

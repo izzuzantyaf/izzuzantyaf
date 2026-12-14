@@ -1,5 +1,5 @@
 import { ArrowUpRight, Pause, Play } from 'lucide-react'
-import type { PointerEvent, TouchEvent, WheelEvent } from 'react'
+import type { CSSProperties, PointerEvent, TouchEvent, WheelEvent } from 'react'
 import {
   useCallback,
   useEffect,
@@ -309,13 +309,16 @@ export function ScreenshotCarousel({
   const [headline, ...headlineRest] = openGallery.title.split('\n')
 
   return (
-    <div ref={rootRef} className="mt-4 min-w-0">
+    <div
+      ref={rootRef}
+      className="mt-4 min-w-0"
+      style={
+        accent ? ({ '--brand-accent': accent } as CSSProperties) : undefined
+      }
+    >
       <div className="flex flex-col gap-4 px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] sm:flex-row sm:items-start sm:justify-between">
         <h3 className="max-w-[70ch] whitespace-pre-line text-3xl font-semibold sm:text-4xl md:text-4xl lg:text-5xl">
-          <span
-            className="font-extrabold text-4xl sm:text-5xl lg:text-6xl"
-            style={accent ? { color: accent } : undefined}
-          >
+          <span className="brand-accent font-extrabold text-4xl sm:text-5xl lg:text-6xl">
             {headline}
           </span>
           {headlineRest.length > 0 ? (
@@ -452,8 +455,10 @@ export function ScreenshotCarousel({
       )}
 
       {count > 1 ? (
-        <div className="mt-5 flex items-center justify-center gap-3">
-          <div className="flex h-14 items-center gap-2 rounded-full bg-neutral-100 px-6 dark:bg-neutral-900">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+          {/* Gap 4 keeps the 8px dots 24px apart centre to centre, the spacing
+              that lets a target this small pass the 24px minimum. */}
+          <div className="flex h-14 items-center gap-4 rounded-full bg-neutral-100 px-6 dark:bg-neutral-900">
             {screenshots.map((screenshot, index) => (
               <button
                 key={screenshot.src}

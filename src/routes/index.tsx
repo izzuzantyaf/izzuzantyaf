@@ -483,6 +483,9 @@ function SceneImage({ src, alt, className, eager }: SceneImageProps) {
       width={1672}
       height={941}
       loading={eager ? 'eager' : 'lazy'}
+      // The hero is the LCP element: without this the request sits at low
+      // priority until Chrome discovers it is in the viewport.
+      fetchPriority={eager ? 'high' : undefined}
       decoding="async"
       className={className}
     />

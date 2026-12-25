@@ -197,3 +197,38 @@ h6 {
     background-color: var(--background);
   }
 }
+
+/* Scroll reveal, driven by the Reveal component's IntersectionObserver. */
+[data-reveal] {
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Hero parallax: --hero-parallax is px, set by the page scroll listener.
+   The image is 125% tall and top-anchored, so translating down needs no zoom
+   and never reveals a gap: the exposed strip stays above the viewport. */
+.hero-scenery {
+  transform: translate3d(0, var(--hero-parallax, 0px), 0);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scenery {
+    transform: none;
+    will-change: auto;
+  }
+}

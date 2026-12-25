@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { Reveal } from '../../common/components/reveal'
 import { recentPostsQueryOptions } from '../services'
 import type { RecentPost } from '../types'
 
@@ -16,7 +17,7 @@ function PostCard({ post }: { post: RecentPost }) {
   return (
     <a
       href={post.url}
-      className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card hover:bg-muted transition-colors"
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card hover:bg-muted transition-colors"
     >
       {post.image ? (
         <img
@@ -55,15 +56,19 @@ export function RecentPosts() {
       aria-label="Recent posts"
       className="max-w-7xl mx-auto mt-20 sm:mt-24 px-6"
     >
-      <h2
-        id="posts"
-        className="scroll-m-20 text-4xl sm:text-5xl lg:text-6xl font-semibold mb-10 scroll-mt-24"
-      >
-        Recent writings.
-      </h2>
+      <Reveal>
+        <h2
+          id="posts"
+          className="scroll-m-20 text-4xl sm:text-5xl lg:text-6xl font-semibold mb-10 scroll-mt-24"
+        >
+          Recent writings.
+        </h2>
+      </Reveal>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {posts.map((post) => (
-          <PostCard key={post.slug} post={post} />
+        {posts.map((post, index) => (
+          <Reveal key={post.slug} delay={index * 75}>
+            <PostCard post={post} />
+          </Reveal>
         ))}
       </div>
       <a

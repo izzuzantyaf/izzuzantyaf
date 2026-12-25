@@ -1,9 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { ArrowUpRight, Monitor, Moon, Share2, Sun } from 'lucide-react'
-import { type CSSProperties, useRef } from 'react'
+import { type CSSProperties, useEffect, useRef } from 'react'
 import { RecentPosts } from '../features/blog/components/recent-posts'
 import { recentPostsQueryOptions } from '../features/blog/services'
 import { LiquidGlassFilter } from '../features/common/components/liquid-glass'
+import { Reveal } from '../features/common/components/reveal'
 import { ScreenshotCarousel } from '../features/common/components/screenshot-carousel'
 import type { ScreenshotSet } from '../features/common/components/screenshot-gallery'
 import { useTheme } from '../features/common/theme'
@@ -387,17 +388,19 @@ function renderTextWithLinks(text: string) {
 function ProfessionalExperiences() {
   return (
     <section className="p-6 max-w-7xl mx-auto mt-20 sm:mt-24">
-      <h2
-        id="experience"
-        className="scroll-m-20 text-4xl sm:text-5xl lg:text-6xl font-semibold mb-10 scroll-mt-24"
-      >
-        Professional Experiences.
-      </h2>
+      <Reveal>
+        <h2
+          id="experience"
+          className="scroll-m-20 text-4xl sm:text-5xl lg:text-6xl font-semibold mb-10 scroll-mt-24"
+        >
+          Professional Experiences.
+        </h2>
+      </Reveal>
       <div className="flex flex-col gap-36 sm:gap-48">
         {PROFESSIONAL_EXPERIENCES.map((exp) => (
           <div key={exp.company} className="flex flex-col gap-8 sm:gap-10">
             {exp.roles.map((role) => (
-              <div
+              <Reveal
                 key={`${exp.company}-${role.title}`}
                 className="grid grid-cols-1 md:grid-cols-2 gap-6"
               >
@@ -454,7 +457,7 @@ function ProfessionalExperiences() {
                     </div>
                   </div>
                 ) : null}
-              </div>
+              </Reveal>
             ))}
           </div>
         ))}
@@ -570,6 +573,31 @@ function ThemeToggle() {
 
 function HomePage() {
   const glassRef = useRef<HTMLElement>(null)
+  const heroRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const hero = heroRef.current
+    if (!hero) return
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+
+    let frame = 0
+    function update() {
+      frame = 0
+      const offset = Math.min(window.scrollY, hero.offsetHeight) * 0.25
+      hero?.style.setProperty('--hero-parallax', `${offset}px`)
+    }
+    function onScroll() {
+      if (frame) return
+      frame = requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
 
   return (
     <>
@@ -608,20 +636,23 @@ function HomePage() {
       </div>
 
       <main>
-        <section className="relative isolate overflow-hidden mt-8 sm:mt-10 lg:mt-14">
+        <section
+          ref={heroRef}
+          className="relative isolate overflow-hidden mt-8 sm:mt-10 lg:mt-14"
+        >
           {/* Scenery behind the intro, full bleed and faded into the page at
               the bottom so the proof points start on the page background. */}
           <SceneImage
             src={SCENERY_LIGHT}
             alt=""
             eager
-            className="absolute inset-0 -z-10 size-full object-cover object-top select-none dark:hidden"
+            className="hero-scenery absolute inset-x-0 top-0 -z-10 h-[125%] w-full object-cover object-top select-none dark:hidden"
           />
           <SceneImage
             src={SCENERY_DARK}
             alt=""
             eager
-            className="absolute inset-0 -z-10 size-full object-cover object-top select-none hidden dark:block"
+            className="hero-scenery absolute inset-x-0 top-0 -z-10 h-[125%] w-full object-cover object-top select-none hidden dark:block"
           />
           <div className="absolute inset-0 -z-10 bg-linear-to-t from-background to-transparent" />
           <div className="p-6 max-w-7xl mx-auto flex flex-col items-center text-center">
@@ -687,18 +718,20 @@ function HomePage() {
           aria-label="Proof points"
           className="max-w-7xl mx-auto mt-20 sm:mt-24 px-6"
         >
-          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
-            {PROOF_POINTS.map((point) => (
-              <div key={point.label} className="text-center">
-                <dt className="text-5xl sm:text-6xl font-bold tabular-nums leading-none">
-                  {point.figure}
-                </dt>
-                <dd className="text-base text-muted-foreground leading-snug mt-3">
-                  {point.label}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <Reveal>
+            <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
+              {PROOF_POINTS.map((point) => (
+                <div key={point.label} className="text-center">
+                  <dt className="text-5xl sm:text-6xl font-bold tabular-nums leading-none">
+                    {point.figure}
+                  </dt>
+                  <dd className="text-base text-muted-foreground leading-snug mt-3">
+                    {point.label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
         </section>
 
         <RecentPosts />

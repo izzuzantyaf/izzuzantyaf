@@ -23,3 +23,29 @@ test('home page renders, hydrates and stays error free', async ({ page }) => {
 
   expect(errors).toEqual([])
 })
+
+test('reveals below-fold content on scroll', async ({ page }) => {
+  await page.goto('/')
+  const reveal = page
+    .getByRole('heading', { name: 'Professional Experiences.' })
+    .locator('..')
+
+  await expect(reveal).toHaveAttribute('data-reveal', 'hidden')
+  await reveal.scrollIntoViewIfNeeded()
+  await expect(reveal).toHaveAttribute('data-reveal', 'shown')
+  await expect
+    .poll(() => reveal.evaluate((el) => getComputedStyle(el).opacity))
+    .toBe('1')
+})
+
+test('hero scenery parallaxes on scroll', async ({ page }) => {
+  await page.goto('/')
+  const scenery = page.locator('.hero-scenery:visible').first()
+  const before = await scenery.evaluate((el) => getComputedStyle(el).transform)
+
+  await page.mouse.wheel(0, 400)
+
+  await expect
+    .poll(() => scenery.evaluate((el) => getComputedStyle(el).transform))
+    .not.toBe(before)
+})

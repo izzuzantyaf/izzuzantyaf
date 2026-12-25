@@ -7,7 +7,10 @@ const port = 4173
 const config = defineConfig({
   testDir: './e2e',
   use: { baseURL: `http://localhost:${port}` },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+  ],
   webServer: {
     command: `bun run build && bun run start --port ${port}`,
     url: `http://localhost:${port}`,

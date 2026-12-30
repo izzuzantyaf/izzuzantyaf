@@ -15,7 +15,7 @@ function formatPostDate(value: string) {
 
 function PostCard({ post }: { post: RecentPost }) {
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-xl bg-card">
+    <div className="flex h-full flex-col overflow-hidden rounded-xl">
       {post.image ? (
         <a href={post.url} className="block">
           <img

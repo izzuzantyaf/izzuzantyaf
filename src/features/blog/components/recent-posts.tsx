@@ -1,6 +1,5 @@
-import { useQuery } from '@tanstack/react-query'
 import { Reveal } from '../../common/components/reveal'
-import { recentPostsQueryOptions } from '../services'
+import { BLOG_POSTS_URL } from '../services'
 import type { RecentPost } from '../types'
 
 // Fixed UTC so a date-only frontmatter never shifts a day per visitor zone.
@@ -33,7 +32,7 @@ function PostCard({ post }: { post: RecentPost }) {
       ) : null}
       <div className="flex flex-col gap-2 py-6">
         <h3 className="text-xl font-semibold">
-          <a href={post.url} className="hover:text-primary transition-colors">
+          <a href={post.url} className="hover:text-link transition-colors">
             {post.title}
           </a>
         </h3>
@@ -46,10 +45,11 @@ function PostCard({ post }: { post: RecentPost }) {
   )
 }
 
-export function RecentPosts() {
-  const recentPostsQuery = useQuery(recentPostsQueryOptions())
-  const posts = recentPostsQuery.data
+interface RecentPostsProps {
+  posts?: RecentPost[]
+}
 
+export function RecentPosts({ posts }: RecentPostsProps) {
   if (!posts?.length) return null
 
   return (
@@ -73,8 +73,8 @@ export function RecentPosts() {
         ))}
       </div>
       <a
-        href="https://blog.izzuzantyaf.com/posts"
-        className="mt-8 inline-block text-primary font-medium hover:underline"
+        href={BLOG_POSTS_URL}
+        className="mt-8 inline-block text-link font-medium hover:underline"
       >
         Read all posts
       </a>

@@ -1,12 +1,17 @@
+import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
-import { ArrowUpRight, Monitor, Moon, Share2, Sun } from 'lucide-react'
+import { ArrowUpRight, Monitor, Moon, Sun } from 'lucide-react'
 import { type CSSProperties, useEffect, useRef } from 'react'
 import { RecentPosts } from '../features/blog/components/recent-posts'
-import { recentPostsQueryOptions } from '../features/blog/services'
+import {
+  BLOG_POSTS_URL,
+  recentPostsQueryOptions,
+} from '../features/blog/services'
 import { LiquidGlassFilter } from '../features/common/components/liquid-glass'
 import { Reveal } from '../features/common/components/reveal'
 import { ScreenshotCarousel } from '../features/common/components/screenshot-carousel'
 import type { ScreenshotSet } from '../features/common/components/screenshot-gallery'
+import { ShareButton } from '../features/common/components/share-button'
 import { useTheme } from '../features/common/theme'
 import { imageVariant } from '../features/common/toolkits'
 
@@ -22,36 +27,6 @@ export const Route = createFileRoute('/')({
     context.queryClient.ensureQueryData(recentPostsQueryOptions()),
   component: HomePage,
 })
-
-const SOCIAL_LINKS = [
-  {
-    label: 'LinkedIn',
-    href: 'https://linkedin.com/in/izzuzantyaf',
-    external: true,
-    bgColor: '#dbeafe',
-    textColor: '#1d4ed8',
-    iconPath:
-      'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z',
-  },
-  {
-    label: 'Email',
-    href: 'mailto:me@izzuzantyaf.com?subject=Hi%2C%20Let%27s%20Collaborate.&body=Hi%20Izzu%2C%20let%27s%20collaborate%20about...',
-    external: false,
-    bgColor: '#fce7f3',
-    textColor: '#be185d',
-    iconPath:
-      'M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-.805.596-1.468 1.364-1.58L12 10.548l10.636-6.671C23.404 3.989 24 4.652 24 5.457z',
-  },
-  {
-    label: 'GitHub',
-    href: 'https://github.com/izzuzantyaf',
-    external: true,
-    bgColor: '#f3f4f6',
-    textColor: '#111827',
-    iconPath:
-      'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12',
-  },
-]
 
 interface ExperienceRole {
   title: string
@@ -94,7 +69,7 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
           'Playwright',
         ],
         summary:
-          'Works on INAPROC, LKPP\'s national e-procurement platform, inside a Turborepo monorepo of 13 Next.js apps and 11 shared packages on a federated GraphQL layer with schema-driven codegen, and shipped PPK punishment validation at checkout, mandatory curation revision with its change history, and the "Pencarian Pintar" AI search, where queries are matched by embedding similarity and results are ranked against the buyer\'s own region. Bootstrapped unit testing for the buyer checkout scope with Vitest and Testing Library (~450 cases across 80 files) plus a Playwright happy-flow recorder, and keeps codegen, typecheck and lint clean one PR per ticket.',
+          "I work on INAPROC, LKPP's national procurement platform. The team maintains 13 Next.js apps and 11 shared packages in a Turborepo monorepo, with code generated from a federated GraphQL schema. I added a checkout check for sanctions on procurement officials and built a workflow for required curation revisions with a change history. I also shipped Pencarian Pintar, which matches products by meaning and ranks them for the buyer's region. I set up about 450 checkout tests across 80 files with Vitest and Testing Library, and added a Playwright recorder for the main checkout flow.",
         galleries: [
           {
             title: "INAPROC.\nIndonesia's national procurement platform.",
@@ -143,7 +118,7 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
           'Core Web Vitals',
         ],
         summary:
-          'Built a self-service workflow the marketing team runs on its own, replacing one-off content requests. Improved and maintained the company website to LCP under 2.5s and CLS under 0.1, added multi-language routing, and built the Strapi plugins the marketing team relies on: live preview before publish, a Tiptap rich text editor, and CSV/Excel export. Migrated the entire TOS codebase from SWR to TanStack Query and moved the website to a feature-oriented architecture, working with AI agents, repository rules and MCPs for 30% to 50% faster deliveries without trading away code quality.',
+          'I built a publishing workflow so the marketing team could update the Synapsis website on its own. In Strapi, I added a live preview, a Tiptap editor, and CSV and Excel exports. I also added multilingual routing and brought LCP below 2.5 seconds and CLS below 0.1. I reorganized the website around features and migrated the Tyre Operating System from SWR to TanStack Query. I used AI agents with repository rules and MCP tools, which helped me deliver changes 30–50% faster.',
         galleries: [
           {
             title: 'Synapsis.\nOfficial company website.',
@@ -208,7 +183,7 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
         period: 'Mar 2024 – Aug 2025',
         stack: ['Next.js', 'TypeScript', 'ECharts', 'RBAC', 'Figma'],
         summary:
-          'Built the Tyre Operating System (TOS) and Enterprise Asset Registry (EAR) web apps to 100% of their specification requirement and Figma design, working daily in Scrum with system analysts, backend engineers, designers and PMs. Delivered the TOS modules end to end, from tyre change, pressure check, tread depth and daily activity to master data and the ECharts reporting suite, along with permission-aware menus, actions and cost fields. Cut PDF render time by 80%, built the reusable Select, SectionTitle, TableActionButton and status-switch modal components, and introduced the feature-oriented architecture both apps still follow.',
+          'I built the Tyre Operating System and Enterprise Asset Registry with designers, analysts, backend engineers, and product managers, following the requirements and Figma designs. For the tyre system, I shipped workflows for tyre changes, pressure and tread checks, daily activity, and reporting with ECharts. I made menus, actions, and cost fields respect user permissions and cut PDF rendering time by 80%. I also built reusable controls and organized both apps by feature, a structure they still use.',
         galleries: [
           {
             title: 'Madhani One.\nMining operation platform.',
@@ -317,7 +292,7 @@ const PROFESSIONAL_EXPERIENCES: Experience[] = [
         period: 'Jan 2023 – Jan 2024',
         stack: ['NestJS', 'Next.js', 'Clean Architecture', 'Atomic Design'],
         summary:
-          'Built Widya Wicara MediaMaker, a Canva-like web app that generates videos with an AI-generated news anchor (https://mediamaker.widyawicara.com), and Widya Wicara Notulensi, which automates meeting note taking (https://notulensi.id). Developed the NestJS backend and Next.js frontend with Clean Architecture and Atomic Design, integrated existing and external services, and mentored interns while working directly with the VP of Tech.',
+          'I built two products at Widya Wicara. MediaMaker (https://mediamaker.widyawicara.com) lets people create videos with an AI news anchor. Notulensi (https://notulensi.id) takes meeting notes automatically. I worked on both the NestJS backend and the Next.js frontend, using Clean Architecture and Atomic Design and integrating internal and external services. I also mentored interns and worked directly with the VP of Tech.',
         galleries: [
           {
             title: 'Notulensi.\nAutomatic meeting notes.',
@@ -375,7 +350,7 @@ function renderTextWithLinks(text: string) {
           href={part}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-primary dark:text-blue-500 hover:underline font-medium"
+          className="text-link hover:underline font-medium"
         >
           {part}
         </a>
@@ -442,7 +417,9 @@ function ProfessionalExperiences() {
                   <h3 className="text-2xl lg:text-3xl font-semibold mb-3">
                     Summary
                   </h3>
-                  {renderTextWithLinks(role.summary)}
+                  <p className="wrap-anywhere">
+                    {renderTextWithLinks(role.summary)}
+                  </p>
                 </div>
                 {role.galleries?.length ? (
                   <div className="min-h-40 md:col-span-2">
@@ -495,11 +472,43 @@ function SceneImage({ src, alt, className, eager }: SceneImageProps) {
   )
 }
 
+const EMAIL_HREF =
+  'mailto:me@izzuzantyaf.com?subject=Hi%2C%20Let%27s%20Collaborate.&body=Hi%20Izzu%2C%20let%27s%20collaborate%20about...'
+
 function Footer() {
   return (
     <footer className="mt-20 sm:mt-32">
       <div className="border-t border-neutral-100 dark:border-neutral-900/50 pb-10 pt-10 px-6">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="max-w-7xl mx-auto">
+          <h2 id="contact" className="scroll-mt-24 text-3xl font-semibold">
+            Contact
+          </h2>
+          <a
+            href={EMAIL_HREF}
+            className="mt-3 inline-block min-h-10 content-center text-link font-medium underline underline-offset-4"
+          >
+            me@izzuzantyaf.com
+          </a>
+          <div className="flex flex-wrap gap-x-5 text-sm">
+            <a
+              href="https://linkedin.com/in/izzuzantyaf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-10 items-center hover:underline"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="https://github.com/izzuzantyaf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-10 items-center hover:underline"
+            >
+              GitHub
+            </a>
+          </div>
+        </div>
+        <div className="max-w-7xl mx-auto mt-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="font-extrabold text-sm bg-muted rounded-sm select-none size-8 flex items-center justify-center">
               IF
@@ -556,7 +565,7 @@ function ThemeToggle() {
     <button
       type="button"
       onClick={cycleTheme}
-      className="bg-muted/80 rounded-lg size-12 flex items-center justify-center cursor-pointer"
+      className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-lg bg-muted/80 hover:bg-muted sm:size-12"
       aria-label={tooltipText}
       title={tooltipText}
     >
@@ -572,6 +581,8 @@ function ThemeToggle() {
 }
 
 function HomePage() {
+  const recentPostsQuery = useQuery(recentPostsQueryOptions())
+  const posts = recentPostsQuery.data
   const glassRef = useRef<HTMLElement>(null)
   const heroRef = useRef<HTMLElement>(null)
 
@@ -601,35 +612,46 @@ function HomePage() {
 
   return (
     <>
-      <div className="p-4 md:px-6 md:pt-6 pb-0 sticky top-0 z-10">
+      <div className="sticky top-0 z-10 px-3 pt-3 sm:px-4 sm:pt-4 md:px-6 md:pt-6">
         {/* Dark mode tints black, not white: the hero screenshots behind the
             bar are near-white UI, and a white wash turned the icons invisible. */}
         <header
           ref={glassRef}
-          className="liquid-glass flex items-center gap-3 justify-between max-w-5xl mx-auto rounded-xl p-2 bg-white/40 dark:bg-black/35 shadow-[0_4px_24px_0_rgba(0,0,0,0.08)]"
+          className="liquid-glass flex items-center gap-1 sm:gap-3 justify-between max-w-5xl mx-auto rounded-xl p-2 bg-white/75 dark:bg-black/75 shadow-[0_4px_24px_0_rgba(0,0,0,0.08)]"
         >
           <a
             href="/"
-            className="font-extrabold text-2xl bg-muted/80 rounded-lg select-none size-12 flex items-center justify-center"
+            aria-label="Home"
+            className="grid size-10 shrink-0 select-none place-items-center rounded-lg bg-muted/80 text-xl font-extrabold hover:bg-muted sm:size-12 sm:text-2xl"
           >
             IF
           </a>
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <button
-              type="button"
-              onClick={() =>
-                navigator.share({
-                  title: document.title,
-                  url: window.location.origin,
-                })
-              }
-              className="bg-muted/80 rounded-lg size-12 flex items-center justify-center cursor-pointer"
-              aria-label="Share"
-              title="Share"
+          <nav
+            aria-label="Portfolio"
+            className="flex items-center text-xs font-medium sm:gap-1 sm:text-sm"
+          >
+            <a
+              href="#experience"
+              className="flex min-h-10 items-center rounded-lg px-1.5 hover:bg-muted/80 sm:px-3"
             >
-              <Share2 size={18} />
-            </button>
+              Work
+            </a>
+            <a
+              href={posts?.length ? '#posts' : BLOG_POSTS_URL}
+              className="flex min-h-10 items-center rounded-lg px-1.5 hover:bg-muted/80 sm:px-3"
+            >
+              Writing
+            </a>
+            <a
+              href="#contact"
+              className="flex min-h-10 items-center rounded-lg px-1.5 hover:bg-muted/80 sm:px-3"
+            >
+              Contact
+            </a>
+          </nav>
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+            <ThemeToggle />
+            <ShareButton />
           </div>
         </header>
         <LiquidGlassFilter targetRef={glassRef} />
@@ -655,62 +677,35 @@ function HomePage() {
             className="hero-scenery absolute inset-x-0 top-0 -z-10 h-[125%] w-full object-cover object-top select-none hidden dark:block"
           />
           <div className="absolute inset-0 -z-10 bg-linear-to-t from-background to-transparent" />
-          <div className="p-6 max-w-7xl mx-auto flex flex-col items-center text-center">
-            <h1 className="scroll-m-20 text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-extralight leading-[1.05] tracking-tight mb-6">
-              <span className="font-extrabold">Izzu.</span>{' '}
-              <span className="font-normal">Learner.</span>{' '}
-              <span className="font-normal">Engineer.</span>
+          <div className="mx-auto flex min-h-[clamp(27rem,40vw,38rem)] max-w-7xl flex-col items-center justify-center px-6 pt-10 pb-16 text-center">
+            <h1 className="mb-5 text-balance text-[clamp(2.5rem,7vw,6rem)] leading-[1.05] font-extrabold tracking-tight">
+              Izzu Z. Fawwas
             </h1>
             {/* The illustration sits directly behind this copy, so a scrim
                 sized to the paragraph carries the contrast the backdrop
                 cannot. */}
-            <div className="rounded-2xl bg-background/40 backdrop-blur-[2px] px-6 py-4">
+            <div className="rounded-2xl bg-background/65 backdrop-blur-[2px] px-4 py-3 sm:px-6 sm:py-4">
               <p className="text-base sm:text-lg md:text-xl text-foreground/80 max-w-[52ch] mx-auto leading-relaxed">
-                I build typed, tested frontends for mining fleets, national
-                procurement and asset registries - and keep them working for the
-                people who use them daily.
+                I build frontends for people who manage mining fleets, track
+                company assets, and buy goods through Indonesia's national
+                procurement system.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 mt-10">
-              <a
-                href="mailto:me@izzuzantyaf.com?subject=Hi%2C%20Let%27s%20Collaborate.&body=Hi%20Izzu%2C%20let%27s%20collaborate%20about..."
-                className="flex items-center gap-2 px-6 py-3 rounded-full bg-foreground text-background font-medium hover:opacity-90 transition-opacity"
-              >
-                Email me
-              </a>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <a
                 href="#experience"
-                className="flex items-center gap-2 px-6 py-3 rounded-full border border-foreground font-medium"
+                className="inline-flex min-h-12 items-center rounded-full bg-foreground px-6 font-medium text-background transition-opacity hover:opacity-90"
               >
                 See the work
               </a>
+              <a
+                href={EMAIL_HREF}
+                className="inline-flex min-h-12 items-center rounded-full bg-background/75 px-5 font-medium underline underline-offset-4 hover:bg-background"
+              >
+                Email me
+              </a>
             </div>
-
-            <ul className="flex flex-wrap justify-center gap-3 mt-8 list-none p-0 m-0">
-              {SOCIAL_LINKS.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    {...(link.external
-                      ? { target: '_blank', rel: 'noopener noreferrer' }
-                      : {})}
-                    className="flex items-center gap-2 px-4 py-2 rounded-full border border-foreground text-sm font-medium"
-                  >
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path d={link.iconPath} />
-                    </svg>
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
@@ -734,11 +729,11 @@ function HomePage() {
           </Reveal>
         </section>
 
-        <RecentPosts />
+        <RecentPosts posts={posts} />
 
         <ProfessionalExperiences />
-        <Footer />
       </main>
+      <Footer />
     </>
   )
 }

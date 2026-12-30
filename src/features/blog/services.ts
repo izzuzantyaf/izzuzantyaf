@@ -3,7 +3,8 @@ import { queryOptions } from '@tanstack/react-query'
 import { createServerFn } from '@tanstack/react-start'
 import type { RecentPost } from './types'
 
-const BLOG_RECENT_URL = 'https://blog.izzuzantyaf.com/posts/recent'
+export const BLOG_POSTS_URL = 'https://blog.izzuzantyaf.com/posts'
+const BLOG_RECENT_URL = `${BLOG_POSTS_URL}/recent`
 // Worker subrequests are not edge-cached, so each isolate keeps its own copy.
 const CACHE_TTL = 5 * 60_000
 

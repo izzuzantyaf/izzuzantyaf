@@ -15,33 +15,34 @@ function formatPostDate(value: string) {
 
 function PostCard({ post }: { post: RecentPost }) {
   return (
-    <a
-      href={post.url}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card hover:bg-muted transition-colors"
-    >
+    <div className="flex h-full flex-col overflow-hidden rounded-xl bg-card">
       {post.image ? (
-        <img
-          src={post.image.src}
-          srcSet={post.image.srcSet}
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          alt=""
-          width={post.image.width}
-          height={post.image.height}
-          loading="lazy"
-          decoding="async"
-          className="aspect-video w-full object-cover"
-        />
+        <a href={post.url} className="block">
+          <img
+            src={post.image.src}
+            srcSet={post.image.srcSet}
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            alt=""
+            width={post.image.width}
+            height={post.image.height}
+            loading="lazy"
+            decoding="async"
+            className="aspect-video w-full object-cover rounded-xl"
+          />
+        </a>
       ) : null}
-      <div className="flex flex-col gap-2 p-6">
-        <h3 className="text-xl font-semibold group-hover:text-primary transition-colors">
-          {post.title}
+      <div className="flex flex-col gap-2 py-6">
+        <h3 className="text-xl font-semibold">
+          <a href={post.url} className="hover:text-primary transition-colors">
+            {post.title}
+          </a>
         </h3>
         <p className="text-sm text-muted-foreground">
           <time dateTime={post.pubDate}>{formatPostDate(post.pubDate)}</time>
         </p>
         <p className="text-muted-foreground">{post.description}</p>
       </div>
-    </a>
+    </div>
   )
 }
 
